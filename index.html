@@ -1,0 +1,3264 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ใบสมัครงาน — ETK EMS ASIA PRODUCTIONS LTD.</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&family=Noto+Sans+Thai:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --navy:#14213D;
+    --steel:#2F4864;
+    --amber:#2E86DE;
+    --amber-dark:#1B5FA8;
+    --paper:#F3F6FA;
+    --card:#FFFFFF;
+    --ink:#1C2127;
+    --muted:#5C6B7D;
+    --line:#D7E3EE;
+    --success:#3F8F5F;
+    --danger:#C1443A;
+    --radius:10px;
+  }
+  *{box-sizing:border-box;}
+  body{
+    margin:0;
+    background:var(--paper);
+    color:var(--ink);
+    font-family:'Inter','Noto Sans Thai',sans-serif;
+    -webkit-font-smoothing:antialiased;
+  }
+  .mono{font-family:'IBM Plex Mono',monospace;}
+  .display{font-family:'Space Grotesk','Noto Sans Thai',sans-serif;}
+
+  /* ===== Top bar ===== */
+  .topbar{
+    background:var(--navy);
+    color:#fff;
+    padding:14px 20px;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    flex-wrap:wrap;
+    gap:10px;
+    position:sticky;
+    top:0;
+    z-index:50;
+  }
+  .brand{display:flex; align-items:center; gap:12px;}
+  .brand .logo{
+    height:36px;padding:5px 8px;border-radius:8px;
+    background:#fff;
+    display:flex;align-items:center;justify-content:center;
+    flex-shrink:0;
+  }
+  .brand .logo img{height:100%;width:auto;display:block;}
+  .brand-text .name{font-weight:600;font-size:14px;letter-spacing:.2px;}
+  .brand-text .sub{font-size:11px;color:#B9C3D4;font-family:'IBM Plex Mono',monospace;}
+  .mode-toggle{display:flex;gap:6px;background:rgba(255,255,255,.08);padding:4px;border-radius:8px;}
+  .mode-toggle button{
+    border:none;background:transparent;color:#CDD6E4;padding:7px 14px;border-radius:6px;
+    font-size:13px;font-weight:600;cursor:pointer;font-family:inherit;
+  }
+  .mode-toggle button.active{background:var(--amber);color:var(--navy);}
+
+  .wrap{max-width:1180px;margin:0 auto;padding:22px 20px 80px;}
+
+  /* ===== Layout: sidebar + form ===== */
+  .layout{display:grid;grid-template-columns:230px 1fr;gap:26px;align-items:start;}
+  @media (max-width:880px){ .layout{grid-template-columns:1fr;} .sidebar{display:none;} }
+
+  .sidebar{position:sticky;top:78px;}
+  .stations{list-style:none;margin:0 0 18px;padding:0;position:relative;}
+  .stations::before{
+    content:"";position:absolute;left:13px;top:6px;bottom:6px;width:2px;background:var(--line);
+  }
+  .stations li{position:relative;padding:0 0 20px 34px;}
+  .stations li a{
+    color:var(--muted);text-decoration:none;font-size:13px;font-weight:500;
+    display:block;line-height:1.3;
+  }
+  .stations li .num{
+    position:absolute;left:0;top:-2px;width:28px;height:28px;border-radius:50%;
+    background:var(--card);border:2px solid var(--line);color:var(--muted);
+    display:flex;align-items:center;justify-content:center;font-family:'IBM Plex Mono',monospace;
+    font-size:11px;font-weight:500;
+  }
+  .stations li.active .num{border-color:var(--amber);color:var(--amber-dark);background:#E8F2FC;}
+  .stations li.active a{color:var(--navy);font-weight:700;}
+  .stations li.done .num{background:var(--success);border-color:var(--success);color:#fff;}
+
+  .badge-preview{
+    background:var(--navy);border-radius:var(--radius);padding:16px;color:#fff;
+    background-image:repeating-linear-gradient(135deg, rgba(255,255,255,.03) 0 2px, transparent 2px 10px);
+  }
+  .badge-preview .tag{font-size:10px;letter-spacing:1.5px;color:var(--amber);font-family:'IBM Plex Mono',monospace;text-transform:uppercase;margin-bottom:8px;}
+  .badge-preview .pname{font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:16px;line-height:1.25;min-height:20px;}
+  .badge-preview .ppos{font-size:12px;color:#B9C3D4;margin-top:4px;min-height:16px;}
+  .badge-preview .pid{margin-top:12px;font-family:'IBM Plex Mono',monospace;font-size:11px;color:#8FA0B8;border-top:1px dashed rgba(255,255,255,.2);padding-top:8px;}
+
+  /* ===== Form card ===== */
+  .formhead{
+    background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+    padding:20px 22px;margin-bottom:18px;
+  }
+  .formhead .code{font-size:11px;color:var(--muted);font-family:'IBM Plex Mono',monospace;letter-spacing:.5px;}
+  .formhead h1{font-family:'Space Grotesk',sans-serif;font-size:22px;margin:6px 0 4px;color:var(--navy);}
+  .formhead .th{font-size:13px;color:var(--muted);}
+  .formhead .notice{
+    margin-top:12px;font-size:12px;color:var(--steel);background:#F1F5F9;border-left:3px solid var(--steel);
+    padding:8px 12px;border-radius:0 6px 6px 0;line-height:1.5;
+  }
+
+  .station-section{
+    background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+    padding:22px;margin-bottom:16px;scroll-margin-top:78px;
+  }
+  .station-title{display:flex;align-items:baseline;gap:10px;margin-bottom:4px;}
+  .station-title .n{font-family:'IBM Plex Mono',monospace;color:var(--amber-dark);font-weight:600;font-size:13px;}
+  .station-title h2{font-family:'Space Grotesk',sans-serif;font-size:17px;margin:0;color:var(--navy);}
+  .station-sub{font-size:12px;color:var(--muted);margin:0 0 16px;}
+
+  .grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;}
+  .grid.g3{grid-template-columns:repeat(3,1fr);}
+  @media (max-width:600px){ .grid, .grid.g3{grid-template-columns:1fr;} }
+  .field{display:flex;flex-direction:column;gap:5px;}
+  .field.full{grid-column:1/-1;}
+  label{font-size:12.5px;font-weight:600;color:#3A4250;}
+  label .req{color:var(--danger);}
+  label .en{font-weight:400;color:var(--muted);font-size:11.5px;}
+  input[type=text],input[type=email],input[type=tel],input[type=number],input[type=date],select,textarea{
+    border:1px solid var(--line);border-radius:7px;padding:9px 11px;font-size:13.5px;
+    font-family:inherit;color:var(--ink);background:#fff;width:100%;
+  }
+  textarea{resize:vertical;min-height:54px;}
+  input:focus,select:focus,textarea:focus{outline:2px solid var(--amber);outline-offset:1px;border-color:var(--amber);}
+  .radio-row{display:flex;gap:16px;flex-wrap:wrap;padding-top:4px;}
+  .radio-row label{display:flex;align-items:center;gap:6px;font-weight:500;font-size:13px;color:var(--ink);}
+  input[type=radio],input[type=checkbox]{accent-color:var(--amber);width:16px;height:16px;}
+
+  table.datatable{width:100%;border-collapse:collapse;font-size:12.5px;}
+  table.datatable th{
+    text-align:left;font-size:11px;color:var(--muted);font-weight:600;padding:6px 6px;
+    border-bottom:1px solid var(--line);
+  }
+  table.datatable td{padding:5px 6px;vertical-align:top;}
+  table.datatable input,table.datatable select{padding:7px 8px;font-size:12.5px;}
+  table.datatable tr+tr td{border-top:1px solid #F0EEE8;}
+
+  .row-actions{display:flex;justify-content:flex-end;margin-top:8px;}
+  .emp-row{border:1px solid var(--line);border-radius:8px;padding:14px;margin-bottom:10px;position:relative;}
+  .emp-row .rm{
+    position:absolute;top:8px;right:8px;background:none;border:none;color:var(--danger);
+    cursor:pointer;font-size:12px;font-weight:600;font-family:inherit;
+  }
+  .btn{
+    border:none;border-radius:7px;padding:10px 18px;font-size:13.5px;font-weight:600;cursor:pointer;
+    font-family:inherit;
+  }
+  .btn-amber{background:var(--amber);color:var(--navy);}
+  .btn-amber:hover{background:var(--amber-dark);color:#fff;}
+  .btn-ghost{background:transparent;border:1px solid var(--line);color:var(--steel);}
+  .btn-ghost:hover{border-color:var(--steel);}
+  .btn-navy{background:var(--navy);color:#fff;}
+
+  .certify-box{background:#FFF8ED;border:1px solid #F0D9AE;border-radius:8px;padding:14px;font-size:12.5px;line-height:1.6;color:#5A4322;margin-bottom:14px;}
+  .sign-row{display:grid;grid-template-columns:1fr 1fr;gap:14px;}
+  @media (max-width:600px){.sign-row{grid-template-columns:1fr;}}
+
+  .submitbar{display:flex;justify-content:flex-end;gap:10px;margin-top:6px;}
+  .error-text{color:var(--danger);font-size:11.5px;margin-top:2px;display:none;}
+  .field.invalid input,.field.invalid select,.field.invalid textarea{border-color:var(--danger);}
+  .photo-upload{display:flex;align-items:center;gap:16px;}
+  .photo-badge{width:110px;height:132px;border-radius:8px;border:2px dashed var(--line);background:var(--paper);
+    display:flex;align-items:center;justify-content:center;overflow:hidden;flex-shrink:0;position:relative;}
+  .photo-badge img{width:100%;height:100%;object-fit:cover;display:block;}
+  .photo-badge .placeholder{color:var(--muted);font-size:11px;text-align:center;padding:0 8px;line-height:1.5;}
+  .photo-actions{display:flex;flex-direction:column;gap:8px;}
+  .photo-actions input[type="file"]{display:none;}
+  .btn-photo{display:inline-block;padding:8px 14px;border-radius:8px;border:1px solid var(--line);
+    background:var(--card);color:var(--ink);font-size:13px;cursor:pointer;text-align:center;transition:background .15s;}
+  .btn-photo:hover{background:var(--paper);}
+  .btn-photo-remove{color:var(--danger);border-color:#f0d3d0;}
+  .photo-hint{font-size:12px;color:var(--muted);}
+  .qr-box{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:16px;margin-bottom:16px;}
+  #qrOutput img{border:1px solid var(--line);border-radius:8px;padding:8px;background:#fff;}
+  .field.invalid .error-text{display:block;}
+
+  /* mobile stepper */
+  .mobile-progress{display:none;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:10px 12px;margin-bottom:14px;font-size:12px;color:var(--muted);}
+  @media (max-width:880px){ .mobile-progress{display:block;} }
+
+  /* confirmation */
+  .confirm-wrap{max-width:560px;margin:60px auto;text-align:center;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:40px 30px;}
+  .confirm-wrap .icon{width:56px;height:56px;border-radius:50%;background:var(--success);color:#fff;display:flex;align-items:center;justify-content:center;margin:0 auto 16px;font-size:26px;}
+  .confirm-wrap h2{font-family:'Space Grotesk',sans-serif;color:var(--navy);}
+  .confirm-id{font-family:'IBM Plex Mono',monospace;background:#F1F5F9;border-radius:8px;padding:10px;margin:16px 0;font-size:15px;color:var(--navy);letter-spacing:.5px;}
+
+  /* HR view */
+  .hr-gate{max-width:380px;margin:60px auto;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:28px;}
+  .hr-gate h2{font-family:'Space Grotesk',sans-serif;color:var(--navy);font-size:18px;margin-top:0;}
+  .hr-warning{font-size:11.5px;color:var(--muted);background:#F1F5F9;border-radius:6px;padding:10px;line-height:1.5;margin-top:14px;}
+  .hr-toolbar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;justify-content:space-between;margin-bottom:16px;}
+  .hr-search{flex:1;min-width:180px;}
+  .app-card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px 18px;margin-bottom:10px;cursor:pointer;}
+  .app-card .top{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap;}
+  .app-card .top .nm{font-weight:700;font-size:14.5px;color:var(--navy);}
+  .app-card .top .pos{font-size:12.5px;color:var(--amber-dark);font-weight:600;}
+  .app-card .meta{font-size:11.5px;color:var(--muted);margin-top:4px;font-family:'IBM Plex Mono',monospace;}
+  .detail-body{display:none;margin-top:12px;border-top:1px dashed var(--line);padding-top:12px;font-size:12.5px;}
+  .detail-body.open{display:block;}
+  .detail-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:6px 18px;}
+  .detail-grid div b{display:block;color:var(--muted);font-weight:600;font-size:10.5px;text-transform:uppercase;letter-spacing:.3px;}
+  .empty-state{text-align:center;padding:50px 20px;color:var(--muted);}
+
+  @media print{
+    .topbar,.sidebar,.submitbar,.mobile-progress{display:none !important;}
+    .layout{grid-template-columns:1fr;}
+    body{background:#fff;}
+  }
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="brand">
+    <div class="logo display"><img src="data:image/png;base64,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" alt="ETK EMS Asia Productions logo"></div>
+    <div class="brand-text">
+      <div class="name">ETK EMS ASIA PRODUCTIONS LTD.</div>
+      <div class="sub">FM-9A-03 (E) · APPLICATION FORM</div>
+    </div>
+  </div>
+  <div class="mode-toggle">
+    <button id="tabApply" class="active">สมัครงาน</button>
+    <button id="tabHR">สำหรับฝ่ายบุคคล (HR)</button>
+  </div>
+</div>
+
+<div class="wrap">
+
+  <!-- ============ APPLY VIEW ============ -->
+  <div id="applyView">
+
+    <div id="formArea">
+      <div class="formhead">
+        <div class="code mono">Eastern Seaboard Industrial Estate (Rayong) · Moo 4, Pluakdaeng, Rayong 21140</div>
+        <h1>ใบสมัครงาน <span style="color:var(--muted); font-weight:400; font-size:15px;">/ Application Form</span></h1>
+        <div class="th">โปรดกรอกข้อมูลตามความเป็นจริง เพื่อประโยชน์ในการพิจารณาและการทำงานร่วมกัน</div>
+        <div class="notice">🔒 บริษัทฯ จะเก็บข้อมูลของท่านเป็นความลับตามพระราชบัญญัติคุ้มครองข้อมูลส่วนบุคคล พ.ศ. 2562 (PDPA) และใช้เพื่อการพิจารณาการสมัครงานเท่านั้น</div>
+      </div>
+
+      <div class="mobile-progress">สถานีที่ <span id="mobStep">1</span> / 10 — <span id="mobLabel">ตำแหน่งที่สมัคร</span></div>
+
+      <div class="layout">
+        <div class="sidebar">
+          <ul class="stations" id="stationNav">
+            <li data-i="1"><span class="num">01</span><a href="#s1">ตำแหน่งที่สมัคร</a></li>
+            <li data-i="2"><span class="num">02</span><a href="#s2">ข้อมูลส่วนตัว</a></li>
+            <li data-i="3" id="navMale"><span class="num">03</span><a href="#s3">สำหรับเพศชาย</a></li>
+            <li data-i="4"><span class="num">04</span><a href="#s4">ข้อมูลครอบครัว</a></li>
+            <li data-i="5"><span class="num">05</span><a href="#s5">ประวัติการศึกษา</a></li>
+            <li data-i="6"><span class="num">06</span><a href="#s6">ประวัติการทำงาน</a></li>
+            <li data-i="7"><span class="num">07</span><a href="#s7">ความสามารถพิเศษ</a></li>
+            <li data-i="8"><span class="num">08</span><a href="#s8">สุขภาพทั่วไป</a></li>
+            <li data-i="9"><span class="num">09</span><a href="#s9">วันที่พร้อมเริ่มงาน</a></li>
+            <li data-i="10"><span class="num">10</span><a href="#s10">รับรองข้อมูล & ลงชื่อ</a></li>
+          </ul>
+          <div class="badge-preview">
+            <div class="tag">Candidate Badge</div>
+            <div class="pname" id="bpName">— ยังไม่ระบุชื่อ —</div>
+            <div class="ppos" id="bpPos">ตำแหน่งที่สมัคร: —</div>
+            <div class="pid mono" id="bpId">รหัสจะถูกสร้างเมื่อส่งใบสมัคร</div>
+          </div>
+        </div>
+
+        <form id="appForm" novalidate>
+
+          <section class="station-section" id="s1">
+            <div class="station-title"><span class="n">01</span><h2>ตำแหน่งที่สมัคร <span style="font-weight:400;color:var(--muted);font-size:13px;">/ Position Applied</span></h2></div>
+            <p class="station-sub">Position Applied for / Expected Salary</p>
+            <div class="grid">
+              <div class="field"><label>ตำแหน่งที่สมัคร <span class="req">*</span><span class="en"> Position Applied for</span></label>
+                <input type="text" id="position" required>
+                <div class="error-text">กรุณาระบุตำแหน่งที่สมัคร</div>
+              </div>
+              <div class="field"><label>เงินเดือนที่ต้องการ<span class="en"> Expected Salary</span></label>
+                <input type="text" id="salaryExpect" placeholder="บาท / THB">
+              </div>
+            </div>
+          </section>
+
+          <section class="station-section" id="s2">
+            <div class="station-title"><span class="n">02</span><h2>ข้อมูลส่วนตัวของผู้สมัคร <span style="font-weight:400;color:var(--muted);font-size:13px;">/ Personal Data</span></h2></div>
+            <div class="field full photo-upload" style="margin-bottom:16px;">
+              <div class="photo-badge" id="photoBadge">
+                <span class="placeholder" id="photoPlaceholder">ยังไม่มีรูป<br>Photo</span>
+                <img id="photoPreview" style="display:none;" alt="รูปถ่ายผู้สมัคร">
+              </div>
+              <div class="photo-actions">
+                <label class="en" style="font-size:13px;color:var(--ink);font-weight:600;">รูปถ่ายผู้สมัคร <span class="en" style="font-weight:400;color:var(--muted);">Photo (optional)</span></label>
+                <label class="btn-photo" for="photoInput">อัปโหลดรูปภาพ / Upload Photo</label>
+                <input type="file" id="photoInput" accept="image/*">
+                <button type="button" class="btn-photo btn-photo-remove" id="photoRemoveBtn" style="display:none;">ลบรูป / Remove</button>
+                <div class="photo-hint">รองรับไฟล์ JPG/PNG ขนาดไม่เกิน 3MB</div>
+              </div>
+            </div>
+            <div class="grid g3">
+              <div class="field"><label>คำนำหน้า <span class="req">*</span><span class="en"> Title</span></label>
+                <select id="title" required>
+                  <option value="">— เลือก —</option>
+                  <option value="นาย">นาย / Mr.</option>
+                  <option value="นาง">นาง / Mrs.</option>
+                  <option value="นางสาว">นางสาว / Ms.</option>
+                </select>
+                <div class="error-text">กรุณาเลือกคำนำหน้า</div>
+              </div>
+              <div class="field full" style="grid-column:span 2;"><label>ชื่อ - นามสกุล <span class="req">*</span><span class="en"> Name-Surname</span></label>
+                <input type="text" id="fullname" required>
+                <div class="error-text">กรุณาระบุชื่อ-นามสกุล</div>
+              </div>
+              <div class="field"><label>ชื่อเล่น<span class="en"> Nickname</span></label><input type="text" id="nickname"></div>
+              <div class="field"><label>วันเดือนปีเกิด <span class="req">*</span><span class="en"> Date of Birth</span></label>
+                <input type="date" id="dob" required>
+                <div class="error-text">กรุณาระบุวันเกิด</div>
+              </div>
+              <div class="field"><label>อายุ<span class="en"> Age</span></label><input type="number" id="age" min="15" max="80"></div>
+              <div class="field full"><label>ที่อยู่ตามบัตรประชาชน<span class="en"> Home Address</span></label><textarea id="homeAddr"></textarea></div>
+              <div class="field full"><label>ที่อยู่ปัจจุบัน<span class="en"> Current Address</span></label><textarea id="currAddr"></textarea></div>
+              <div class="field"><label>เลขบัตรประจำตัวประชาชน <span class="req">*</span><span class="en"> ID Card No.</span></label>
+                <input type="text" id="idcard" maxlength="13" inputmode="numeric" required>
+                <div class="error-text">กรุณาระบุเลขบัตรประชาชน 13 หลัก</div>
+              </div>
+              <div class="field"><label>ออกให้ ณ<span class="en"> Issued By</span></label><input type="text" id="issuedBy"></div>
+              <div class="field"><label>เบอร์โทรศัพท์มือถือ <span class="req">*</span><span class="en"> Mobile Phone</span></label>
+                <input type="tel" id="mobile" required>
+                <div class="error-text">กรุณาระบุเบอร์โทรศัพท์</div>
+              </div>
+              <div class="field"><label>อีเมล <span class="req">*</span><span class="en"> E-mail</span></label>
+                <input type="email" id="email" required>
+                <div class="error-text">กรุณาระบุอีเมลที่ถูกต้อง</div>
+              </div>
+              <div class="field"><label>สัญชาติ<span class="en"> Nationality</span></label><input type="text" id="nationality" value="ไทย"></div>
+              <div class="field"><label>ศาสนา<span class="en"> Religion</span></label><input type="text" id="religion"></div>
+              <div class="field"><label>เบอร์โทรกรณีฉุกเฉิน<span class="en"> Emergency Contact</span></label><input type="tel" id="emergencyPhone"></div>
+              <div class="field"><label>ความสัมพันธ์<span class="en"> Relation</span></label><input type="text" id="emergencyRelation"></div>
+            </div>
+          </section>
+
+          <section class="station-section" id="s3">
+            <div class="station-title"><span class="n">03</span><h2>สำหรับเพศชาย <span style="font-weight:400;color:var(--muted);font-size:13px;">/ For Male Only</span></h2></div>
+            <div class="grid">
+              <div class="field"><label>พ้นภาระทางทหารแล้วหรือไม่<span class="en"> Free from military service?</span></label>
+                <div class="radio-row">
+                  <label><input type="radio" name="military" value="yes"> ใช่ / Yes</label>
+                  <label><input type="radio" name="military" value="no"> ไม่ใช่ / No</label>
+                </div>
+              </div>
+              <div class="field"><label>สำเร็จการศึกษาวิชาทหารหรือไม่<span class="en"> Finished civil defense education?</span></label>
+                <div class="radio-row">
+                  <label><input type="radio" name="civilDefense" value="yes"> ใช่ / Yes</label>
+                  <label><input type="radio" name="civilDefense" value="no"> ไม่ใช่ / No</label>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <section class="station-section" id="s4">
+            <div class="station-title"><span class="n">04</span><h2>รายละเอียดเกี่ยวกับครอบครัว <span style="font-weight:400;color:var(--muted);font-size:13px;">/ Family Background</span></h2></div>
+            <div class="grid">
+              <div class="field"><label>สถานภาพ<span class="en"> Marital Status</span></label>
+                <div class="radio-row">
+                  <label><input type="radio" name="marital" value="single"> โสด / Single</label>
+                  <label><input type="radio" name="marital" value="married"> สมรส / Married</label>
+                  <label><input type="radio" name="marital" value="divorced"> หย่าร้าง / Divorced</label>
+                  <label><input type="radio" name="marital" value="noregister"> สมรสไม่จดทะเบียน / No Register</label>
+                </div>
+              </div>
+              <div class="field"><label>คู่สมรสทำงานหรือไม่<span class="en"> Does spouse work?</span></label>
+                <div class="radio-row">
+                  <label><input type="radio" name="spouseWork" value="yes"> ใช่ / Yes</label>
+                  <label><input type="radio" name="spouseWork" value="no"> ไม่ใช่ / No</label>
+                </div>
+              </div>
+              <div class="field"><label>จำนวนบุตร<span class="en"> Number of children</span></label><input type="number" id="children" min="0"></div>
+            </div>
+          </section>
+
+          <section class="station-section" id="s5">
+            <div class="station-title"><span class="n">05</span><h2>ประวัติการศึกษา <span style="font-weight:400;color:var(--muted);font-size:13px;">/ Education Background</span></h2></div>
+            <p class="station-sub">กรอกเฉพาะระดับที่เกี่ยวข้อง — Fill only relevant levels</p>
+            <div style="overflow-x:auto;">
+            <table class="datatable" id="eduTable">
+              <thead><tr><th style="width:16%;">ระดับการศึกษา</th><th>สถานศึกษา (Institute)</th><th>สาขา (Major)</th><th style="width:10%;">GPA</th><th style="width:14%;">เดือน/ปีที่จบ</th></tr></thead>
+              <tbody></tbody>
+            </table>
+            </div>
+          </section>
+
+          <section class="station-section" id="s6">
+            <div class="station-title"><span class="n">06</span><h2>ประวัติการทำงาน <span style="font-weight:400;color:var(--muted);font-size:13px;">/ Employment History</span></h2></div>
+            <p class="station-sub">เรียงจากปัจจุบันย้อนหลังไปอดีต หรือการฝึกงานสำหรับผู้จบใหม่</p>
+            <div id="empRows"></div>
+            <button type="button" class="btn btn-ghost" id="addEmpRow">+ เพิ่มประวัติการทำงาน</button>
+          </section>
+
+          <section class="station-section" id="s7">
+            <div class="station-title"><span class="n">07</span><h2>ความสามารถพิเศษ <span style="font-weight:400;color:var(--muted);font-size:13px;">/ Special Skills</span></h2></div>
+            <div style="overflow-x:auto;">
+            <table class="datatable" id="skillTable">
+              <thead><tr><th style="width:22%;">ภาษา</th><th>การฟัง (Listening)</th><th>การพูด (Speaking)</th><th>การอ่าน (Reading)</th><th>การเขียน (Writing)</th></tr></thead>
+              <tbody></tbody>
+            </table>
+            </div>
+            <div class="grid" style="margin-top:14px;">
+              <div class="field"><label>คะแนน TOEIC<span class="en"> TOEIC Score</span></label><input type="text" id="toeicScore"></div>
+              <div class="field"><label>วันที่ทดสอบ<span class="en"> Test Date</span></label><input type="date" id="toeicDate"></div>
+              <div class="field"><label>ผลทดสอบอื่นๆ<span class="en"> Other Test</span></label><input type="text" id="otherTest" placeholder="ชื่อการทดสอบ + คะแนน"></div>
+              <div class="field"><label>วันที่ทดสอบ<span class="en"> Test Date</span></label><input type="date" id="otherTestDate"></div>
+              <div class="field full"><label>การใช้โปรแกรมคอมพิวเตอร์<span class="en"> Computer Software Program</span></label><textarea id="software"></textarea></div>
+              <div class="field full"><label>ความสามารถอื่นๆ<span class="en"> Other Skills</span></label><textarea id="otherSkills"></textarea></div>
+            </div>
+          </section>
+
+          <section class="station-section" id="s8">
+            <div class="station-title"><span class="n">08</span><h2>ข้อมูลเกี่ยวกับสุขภาพทั่วไป <span style="font-weight:400;color:var(--muted);font-size:13px;">/ General Physical Data</span></h2></div>
+            <div class="grid g3">
+              <div class="field"><label>น้ำหนัก (กก.)<span class="en"> Weight (kg)</span></label><input type="number" id="weight" min="0"></div>
+              <div class="field"><label>ส่วนสูง (ซม.)<span class="en"> Height (cm)</span></label><input type="number" id="height" min="0"></div>
+              <div class="field"><label>มีโรคประจำตัวหรือไม่<span class="en"> Chronic illness?</span></label>
+                <div class="radio-row">
+                  <label><input type="radio" name="chronic" value="yes"> มี / Yes</label>
+                  <label><input type="radio" name="chronic" value="no"> ไม่มี / No</label>
+                </div>
+              </div>
+              <div class="field full"><label>โปรดระบุ (ถ้ามี)<span class="en"> Please specify</span></label><input type="text" id="chronicDetail"></div>
+            </div>
+          </section>
+
+          <section class="station-section" id="s9">
+            <div class="station-title"><span class="n">09</span><h2>วันที่พร้อมเริ่มงาน <span style="font-weight:400;color:var(--muted);font-size:13px;">/ Availability</span></h2></div>
+            <div class="grid">
+              <div class="field"><label>คุณสามารถเริ่มงานได้เมื่อไหร่<span class="en"> When can you start work?</span></label><input type="date" id="startDate"></div>
+            </div>
+          </section>
+
+          <section class="station-section" id="s10">
+            <div class="station-title"><span class="n">10</span><h2>การรับรองข้อมูล & ลงชื่อ <span style="font-weight:400;color:var(--muted);font-size:13px;">/ Certification & Signature</span></h2></div>
+            <div class="certify-box">
+              ข้าพเจ้าขอรับรองว่าข้อความดังกล่าวทั้งหมดในใบสมัครนี้เป็นความจริงทุกประการ หากภายหลังบริษัทฯ จ้างข้าพเจ้าเข้าทำงานแล้วพบว่าข้อความในใบสมัครงานไม่เป็นความจริง บริษัทมีสิทธิ์เลิกจ้างข้าพเจ้าโดยไม่ต้องจ่ายเงินชดเชยหรือค่าเสียหายใดๆ และข้าพเจ้ายินยอมให้บริษัทฯ ใช้ เก็บ และตรวจสอบข้อมูลดังกล่าวได้ตลอดเวลาตามที่จำเป็น (PDPA 2562)<br><br>
+              <i>I certify that all statements in this application are true. The Company may terminate my employment without compensation if found otherwise, and I consent to the Company using, keeping, and reviewing my information as necessary.</i>
+            </div>
+            <div class="field" style="margin-bottom:14px;">
+              <label style="display:flex;align-items:flex-start;gap:8px;font-weight:600;">
+                <input type="checkbox" id="agree" required style="margin-top:2px;">
+                ข้าพเจ้ายอมรับและยืนยันข้อความข้างต้น <span class="req">*</span>
+              </label>
+              <div class="error-text" id="agreeError">กรุณายอมรับข้อตกลงก่อนส่งใบสมัคร</div>
+            </div>
+            <div class="sign-row">
+              <div class="field"><label>ลงชื่อผู้สมัคร (พิมพ์ชื่อ-นามสกุล) <span class="req">*</span><span class="en"> Applicant's Signature</span></label>
+                <input type="text" id="signature" required>
+                <div class="error-text">กรุณาพิมพ์ชื่อเพื่อยืนยันการลงนาม</div>
+              </div>
+              <div class="field"><label>วันที่<span class="en"> Date</span></label><input type="date" id="signDate"></div>
+            </div>
+          </section>
+
+          <div class="submitbar">
+            <button type="button" class="btn btn-ghost" id="resetBtn">ล้างข้อมูล</button>
+            <button type="submit" class="btn btn-amber">ส่งใบสมัคร / Submit Application</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <div id="confirmArea" style="display:none;">
+      <div class="confirm-wrap">
+        <div class="icon">✓</div>
+        <h2>ส่งใบสมัครเรียบร้อยแล้ว</h2>
+        <p style="color:var(--muted);font-size:13.5px;">Your application has been submitted successfully. Thank you for applying to ETK EMS Asia Productions Ltd.</p>
+        <div class="confirm-id" id="confirmId"></div>
+        <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:10px;">
+          <button class="btn btn-navy" onclick="window.print()">พิมพ์ / บันทึกเป็น PDF</button>
+          <button class="btn btn-amber" id="newAppBtn">สมัครใบใหม่</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============ HR VIEW ============ -->
+  <div id="hrView" style="display:none;">
+    <div id="hrGateArea">
+      <div class="hr-gate">
+        <h2>เข้าสู่ระบบฝ่ายบุคคล</h2>
+        <div class="field"><label>รหัสผ่าน HR</label><input type="password" id="hrPass" placeholder="กรอกรหัสผ่าน"></div>
+        <button class="btn btn-amber" id="hrEnter" style="margin-top:10px;width:100%;">เข้าสู่ระบบ</button>
+        <div id="hrGateError" style="color:var(--danger);font-size:12px;margin-top:8px;display:none;">รหัสผ่านไม่ถูกต้อง</div>
+        <div class="hr-warning">⚠️ นี่คือการป้องกันเบื้องต้นฝั่งไคลเอนต์เท่านั้น ไม่ใช่ระบบความปลอดภัยระดับองค์กร ข้อมูลใบสมัครถูกจัดเก็บแบบ "shared storage" ซึ่งเข้าถึงได้โดยทุกคนที่เปิดลิงก์เครื่องมือนี้ — ไม่เหมาะกับการใช้งานจริงที่มีข้อมูลอ่อนไหว (เลขบัตรประชาชน ฯลฯ) โดยไม่มีระบบหลังบ้านที่ปลอดภัยกว่านี้</div>
+      </div>
+    </div>
+
+    <div id="hrDashArea" style="display:none;">
+      <div class="qr-box">
+        <h3 style="margin:0 0 10px;font-size:15px;color:var(--navy);">สร้าง QR Code สำหรับให้ผู้สมัครแสกน</h3>
+        <p style="margin:0 0 10px;font-size:12.5px;color:var(--muted);">ใส่ลิงก์ของฟอร์มนี้ (หลังจากอัปโหลดขึ้นเว็บหรือ Google Drive แล้ว) เพื่อสร้าง QR Code ให้ผู้สมัครแสกนเข้ามากรอกใบสมัคร</p>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <input type="url" id="qrUrlInput" placeholder="https://example.com/job-application-form.html" style="flex:1;min-width:220px;padding:9px 12px;border:1px solid var(--line);border-radius:8px;font-family:inherit;font-size:13.5px;">
+          <button type="button" class="btn btn-amber" id="qrGenerateBtn">สร้าง QR Code</button>
+        </div>
+        <div id="qrResultBox" style="display:none;margin-top:16px;text-align:center;">
+          <div id="qrOutput"></div>
+          <div id="qrUrlDisplay" style="font-size:11.5px;color:var(--muted);margin-top:8px;word-break:break-all;"></div>
+          <a id="qrDownloadBtn" download="job-application-qr.png" class="btn btn-ghost" style="display:none;margin-top:10px;text-decoration:none;">ดาวน์โหลด QR Code (PNG)</a>
+        </div>
+      </div>
+      <div class="hr-toolbar">
+        <input type="text" class="hr-search" id="hrSearch" placeholder="ค้นหาชื่อ, ตำแหน่ง, หรือรหัสใบสมัคร...">
+        <button class="btn btn-ghost" id="hrRefresh">รีเฟรช</button>
+        <button class="btn btn-navy" id="hrExport">ส่งออก CSV</button>
+      </div>
+      <div id="hrList"></div>
+    </div>
+  </div>
+
+</div>
+
+<script>
+//---------------------------------------------------------------------
+//
+// QR Code Generator for JavaScript
+//
+// Copyright (c) 2009 Kazuhiko Arase
+//
+// URL: http://www.d-project.com/
+//
+// Licensed under the MIT license:
+//  http://www.opensource.org/licenses/mit-license.php
+//
+// The word 'QR Code' is registered trademark of
+// DENSO WAVE INCORPORATED
+//  http://www.denso-wave.com/qrcode/faqpatent-e.html
+//
+//---------------------------------------------------------------------
+
+var qrcode = function() {
+
+  //---------------------------------------------------------------------
+  // qrcode
+  //---------------------------------------------------------------------
+
+  /**
+   * qrcode
+   * @param typeNumber 1 to 40
+   * @param errorCorrectionLevel 'L','M','Q','H'
+   */
+  var qrcode = function(typeNumber, errorCorrectionLevel) {
+
+    var PAD0 = 0xEC;
+    var PAD1 = 0x11;
+
+    var _typeNumber = typeNumber;
+    var _errorCorrectionLevel = QRErrorCorrectionLevel[errorCorrectionLevel];
+    var _modules = null;
+    var _moduleCount = 0;
+    var _dataCache = null;
+    var _dataList = [];
+
+    var _this = {};
+
+    var makeImpl = function(test, maskPattern) {
+
+      _moduleCount = _typeNumber * 4 + 17;
+      _modules = function(moduleCount) {
+        var modules = new Array(moduleCount);
+        for (var row = 0; row < moduleCount; row += 1) {
+          modules[row] = new Array(moduleCount);
+          for (var col = 0; col < moduleCount; col += 1) {
+            modules[row][col] = null;
+          }
+        }
+        return modules;
+      }(_moduleCount);
+
+      setupPositionProbePattern(0, 0);
+      setupPositionProbePattern(_moduleCount - 7, 0);
+      setupPositionProbePattern(0, _moduleCount - 7);
+      setupPositionAdjustPattern();
+      setupTimingPattern();
+      setupTypeInfo(test, maskPattern);
+
+      if (_typeNumber >= 7) {
+        setupTypeNumber(test);
+      }
+
+      if (_dataCache == null) {
+        _dataCache = createData(_typeNumber, _errorCorrectionLevel, _dataList);
+      }
+
+      mapData(_dataCache, maskPattern);
+    };
+
+    var setupPositionProbePattern = function(row, col) {
+
+      for (var r = -1; r <= 7; r += 1) {
+
+        if (row + r <= -1 || _moduleCount <= row + r) continue;
+
+        for (var c = -1; c <= 7; c += 1) {
+
+          if (col + c <= -1 || _moduleCount <= col + c) continue;
+
+          if ( (0 <= r && r <= 6 && (c == 0 || c == 6) )
+              || (0 <= c && c <= 6 && (r == 0 || r == 6) )
+              || (2 <= r && r <= 4 && 2 <= c && c <= 4) ) {
+            _modules[row + r][col + c] = true;
+          } else {
+            _modules[row + r][col + c] = false;
+          }
+        }
+      }
+    };
+
+    var getBestMaskPattern = function() {
+
+      var minLostPoint = 0;
+      var pattern = 0;
+
+      for (var i = 0; i < 8; i += 1) {
+
+        makeImpl(true, i);
+
+        var lostPoint = QRUtil.getLostPoint(_this);
+
+        if (i == 0 || minLostPoint > lostPoint) {
+          minLostPoint = lostPoint;
+          pattern = i;
+        }
+      }
+
+      return pattern;
+    };
+
+    var setupTimingPattern = function() {
+
+      for (var r = 8; r < _moduleCount - 8; r += 1) {
+        if (_modules[r][6] != null) {
+          continue;
+        }
+        _modules[r][6] = (r % 2 == 0);
+      }
+
+      for (var c = 8; c < _moduleCount - 8; c += 1) {
+        if (_modules[6][c] != null) {
+          continue;
+        }
+        _modules[6][c] = (c % 2 == 0);
+      }
+    };
+
+    var setupPositionAdjustPattern = function() {
+
+      var pos = QRUtil.getPatternPosition(_typeNumber);
+
+      for (var i = 0; i < pos.length; i += 1) {
+
+        for (var j = 0; j < pos.length; j += 1) {
+
+          var row = pos[i];
+          var col = pos[j];
+
+          if (_modules[row][col] != null) {
+            continue;
+          }
+
+          for (var r = -2; r <= 2; r += 1) {
+
+            for (var c = -2; c <= 2; c += 1) {
+
+              if (r == -2 || r == 2 || c == -2 || c == 2
+                  || (r == 0 && c == 0) ) {
+                _modules[row + r][col + c] = true;
+              } else {
+                _modules[row + r][col + c] = false;
+              }
+            }
+          }
+        }
+      }
+    };
+
+    var setupTypeNumber = function(test) {
+
+      var bits = QRUtil.getBCHTypeNumber(_typeNumber);
+
+      for (var i = 0; i < 18; i += 1) {
+        var mod = (!test && ( (bits >> i) & 1) == 1);
+        _modules[Math.floor(i / 3)][i % 3 + _moduleCount - 8 - 3] = mod;
+      }
+
+      for (var i = 0; i < 18; i += 1) {
+        var mod = (!test && ( (bits >> i) & 1) == 1);
+        _modules[i % 3 + _moduleCount - 8 - 3][Math.floor(i / 3)] = mod;
+      }
+    };
+
+    var setupTypeInfo = function(test, maskPattern) {
+
+      var data = (_errorCorrectionLevel << 3) | maskPattern;
+      var bits = QRUtil.getBCHTypeInfo(data);
+
+      // vertical
+      for (var i = 0; i < 15; i += 1) {
+
+        var mod = (!test && ( (bits >> i) & 1) == 1);
+
+        if (i < 6) {
+          _modules[i][8] = mod;
+        } else if (i < 8) {
+          _modules[i + 1][8] = mod;
+        } else {
+          _modules[_moduleCount - 15 + i][8] = mod;
+        }
+      }
+
+      // horizontal
+      for (var i = 0; i < 15; i += 1) {
+
+        var mod = (!test && ( (bits >> i) & 1) == 1);
+
+        if (i < 8) {
+          _modules[8][_moduleCount - i - 1] = mod;
+        } else if (i < 9) {
+          _modules[8][15 - i - 1 + 1] = mod;
+        } else {
+          _modules[8][15 - i - 1] = mod;
+        }
+      }
+
+      // fixed module
+      _modules[_moduleCount - 8][8] = (!test);
+    };
+
+    var mapData = function(data, maskPattern) {
+
+      var inc = -1;
+      var row = _moduleCount - 1;
+      var bitIndex = 7;
+      var byteIndex = 0;
+      var maskFunc = QRUtil.getMaskFunction(maskPattern);
+
+      for (var col = _moduleCount - 1; col > 0; col -= 2) {
+
+        if (col == 6) col -= 1;
+
+        while (true) {
+
+          for (var c = 0; c < 2; c += 1) {
+
+            if (_modules[row][col - c] == null) {
+
+              var dark = false;
+
+              if (byteIndex < data.length) {
+                dark = ( ( (data[byteIndex] >>> bitIndex) & 1) == 1);
+              }
+
+              var mask = maskFunc(row, col - c);
+
+              if (mask) {
+                dark = !dark;
+              }
+
+              _modules[row][col - c] = dark;
+              bitIndex -= 1;
+
+              if (bitIndex == -1) {
+                byteIndex += 1;
+                bitIndex = 7;
+              }
+            }
+          }
+
+          row += inc;
+
+          if (row < 0 || _moduleCount <= row) {
+            row -= inc;
+            inc = -inc;
+            break;
+          }
+        }
+      }
+    };
+
+    var createBytes = function(buffer, rsBlocks) {
+
+      var offset = 0;
+
+      var maxDcCount = 0;
+      var maxEcCount = 0;
+
+      var dcdata = new Array(rsBlocks.length);
+      var ecdata = new Array(rsBlocks.length);
+
+      for (var r = 0; r < rsBlocks.length; r += 1) {
+
+        var dcCount = rsBlocks[r].dataCount;
+        var ecCount = rsBlocks[r].totalCount - dcCount;
+
+        maxDcCount = Math.max(maxDcCount, dcCount);
+        maxEcCount = Math.max(maxEcCount, ecCount);
+
+        dcdata[r] = new Array(dcCount);
+
+        for (var i = 0; i < dcdata[r].length; i += 1) {
+          dcdata[r][i] = 0xff & buffer.getBuffer()[i + offset];
+        }
+        offset += dcCount;
+
+        var rsPoly = QRUtil.getErrorCorrectPolynomial(ecCount);
+        var rawPoly = qrPolynomial(dcdata[r], rsPoly.getLength() - 1);
+
+        var modPoly = rawPoly.mod(rsPoly);
+        ecdata[r] = new Array(rsPoly.getLength() - 1);
+        for (var i = 0; i < ecdata[r].length; i += 1) {
+          var modIndex = i + modPoly.getLength() - ecdata[r].length;
+          ecdata[r][i] = (modIndex >= 0)? modPoly.getAt(modIndex) : 0;
+        }
+      }
+
+      var totalCodeCount = 0;
+      for (var i = 0; i < rsBlocks.length; i += 1) {
+        totalCodeCount += rsBlocks[i].totalCount;
+      }
+
+      var data = new Array(totalCodeCount);
+      var index = 0;
+
+      for (var i = 0; i < maxDcCount; i += 1) {
+        for (var r = 0; r < rsBlocks.length; r += 1) {
+          if (i < dcdata[r].length) {
+            data[index] = dcdata[r][i];
+            index += 1;
+          }
+        }
+      }
+
+      for (var i = 0; i < maxEcCount; i += 1) {
+        for (var r = 0; r < rsBlocks.length; r += 1) {
+          if (i < ecdata[r].length) {
+            data[index] = ecdata[r][i];
+            index += 1;
+          }
+        }
+      }
+
+      return data;
+    };
+
+    var createData = function(typeNumber, errorCorrectionLevel, dataList) {
+
+      var rsBlocks = QRRSBlock.getRSBlocks(typeNumber, errorCorrectionLevel);
+
+      var buffer = qrBitBuffer();
+
+      for (var i = 0; i < dataList.length; i += 1) {
+        var data = dataList[i];
+        buffer.put(data.getMode(), 4);
+        buffer.put(data.getLength(), QRUtil.getLengthInBits(data.getMode(), typeNumber) );
+        data.write(buffer);
+      }
+
+      // calc num max data.
+      var totalDataCount = 0;
+      for (var i = 0; i < rsBlocks.length; i += 1) {
+        totalDataCount += rsBlocks[i].dataCount;
+      }
+
+      if (buffer.getLengthInBits() > totalDataCount * 8) {
+        throw 'code length overflow. ('
+          + buffer.getLengthInBits()
+          + '>'
+          + totalDataCount * 8
+          + ')';
+      }
+
+      // end code
+      if (buffer.getLengthInBits() + 4 <= totalDataCount * 8) {
+        buffer.put(0, 4);
+      }
+
+      // padding
+      while (buffer.getLengthInBits() % 8 != 0) {
+        buffer.putBit(false);
+      }
+
+      // padding
+      while (true) {
+
+        if (buffer.getLengthInBits() >= totalDataCount * 8) {
+          break;
+        }
+        buffer.put(PAD0, 8);
+
+        if (buffer.getLengthInBits() >= totalDataCount * 8) {
+          break;
+        }
+        buffer.put(PAD1, 8);
+      }
+
+      return createBytes(buffer, rsBlocks);
+    };
+
+    _this.addData = function(data, mode) {
+
+      mode = mode || 'Byte';
+
+      var newData = null;
+
+      switch(mode) {
+      case 'Numeric' :
+        newData = qrNumber(data);
+        break;
+      case 'Alphanumeric' :
+        newData = qrAlphaNum(data);
+        break;
+      case 'Byte' :
+        newData = qr8BitByte(data);
+        break;
+      case 'Kanji' :
+        newData = qrKanji(data);
+        break;
+      default :
+        throw 'mode:' + mode;
+      }
+
+      _dataList.push(newData);
+      _dataCache = null;
+    };
+
+    _this.isDark = function(row, col) {
+      if (row < 0 || _moduleCount <= row || col < 0 || _moduleCount <= col) {
+        throw row + ',' + col;
+      }
+      return _modules[row][col];
+    };
+
+    _this.getModuleCount = function() {
+      return _moduleCount;
+    };
+
+    _this.make = function() {
+      if (_typeNumber < 1) {
+        var typeNumber = 1;
+
+        for (; typeNumber < 40; typeNumber++) {
+          var rsBlocks = QRRSBlock.getRSBlocks(typeNumber, _errorCorrectionLevel);
+          var buffer = qrBitBuffer();
+
+          for (var i = 0; i < _dataList.length; i++) {
+            var data = _dataList[i];
+            buffer.put(data.getMode(), 4);
+            buffer.put(data.getLength(), QRUtil.getLengthInBits(data.getMode(), typeNumber) );
+            data.write(buffer);
+          }
+
+          var totalDataCount = 0;
+          for (var i = 0; i < rsBlocks.length; i++) {
+            totalDataCount += rsBlocks[i].dataCount;
+          }
+
+          if (buffer.getLengthInBits() <= totalDataCount * 8) {
+            break;
+          }
+        }
+
+        _typeNumber = typeNumber;
+      }
+
+      makeImpl(false, getBestMaskPattern() );
+    };
+
+    _this.createTableTag = function(cellSize, margin) {
+
+      cellSize = cellSize || 2;
+      margin = (typeof margin == 'undefined')? cellSize * 4 : margin;
+
+      var qrHtml = '';
+
+      qrHtml += '<table style="';
+      qrHtml += ' border-width: 0px; border-style: none;';
+      qrHtml += ' border-collapse: collapse;';
+      qrHtml += ' padding: 0px; margin: ' + margin + 'px;';
+      qrHtml += '">';
+      qrHtml += '<tbody>';
+
+      for (var r = 0; r < _this.getModuleCount(); r += 1) {
+
+        qrHtml += '<tr>';
+
+        for (var c = 0; c < _this.getModuleCount(); c += 1) {
+          qrHtml += '<td style="';
+          qrHtml += ' border-width: 0px; border-style: none;';
+          qrHtml += ' border-collapse: collapse;';
+          qrHtml += ' padding: 0px; margin: 0px;';
+          qrHtml += ' width: ' + cellSize + 'px;';
+          qrHtml += ' height: ' + cellSize + 'px;';
+          qrHtml += ' background-color: ';
+          qrHtml += _this.isDark(r, c)? '#000000' : '#ffffff';
+          qrHtml += ';';
+          qrHtml += '"/>';
+        }
+
+        qrHtml += '</tr>';
+      }
+
+      qrHtml += '</tbody>';
+      qrHtml += '</table>';
+
+      return qrHtml;
+    };
+
+    _this.createSvgTag = function(cellSize, margin, alt, title) {
+
+      var opts = {};
+      if (typeof arguments[0] == 'object') {
+        // Called by options.
+        opts = arguments[0];
+        // overwrite cellSize and margin.
+        cellSize = opts.cellSize;
+        margin = opts.margin;
+        alt = opts.alt;
+        title = opts.title;
+      }
+
+      cellSize = cellSize || 2;
+      margin = (typeof margin == 'undefined')? cellSize * 4 : margin;
+
+      // Compose alt property surrogate
+      alt = (typeof alt === 'string') ? {text: alt} : alt || {};
+      alt.text = alt.text || null;
+      alt.id = (alt.text) ? alt.id || 'qrcode-description' : null;
+
+      // Compose title property surrogate
+      title = (typeof title === 'string') ? {text: title} : title || {};
+      title.text = title.text || null;
+      title.id = (title.text) ? title.id || 'qrcode-title' : null;
+
+      var size = _this.getModuleCount() * cellSize + margin * 2;
+      var c, mc, r, mr, qrSvg='', rect;
+
+      rect = 'l' + cellSize + ',0 0,' + cellSize +
+        ' -' + cellSize + ',0 0,-' + cellSize + 'z ';
+
+      qrSvg += '<svg version="1.1" xmlns="http://www.w3.org/2000/svg"';
+      qrSvg += !opts.scalable ? ' width="' + size + 'px" height="' + size + 'px"' : '';
+      qrSvg += ' viewBox="0 0 ' + size + ' ' + size + '" ';
+      qrSvg += ' preserveAspectRatio="xMinYMin meet"';
+      qrSvg += (title.text || alt.text) ? ' role="img" aria-labelledby="' +
+          escapeXml([title.id, alt.id].join(' ').trim() ) + '"' : '';
+      qrSvg += '>';
+      qrSvg += (title.text) ? '<title id="' + escapeXml(title.id) + '">' +
+          escapeXml(title.text) + '</title>' : '';
+      qrSvg += (alt.text) ? '<description id="' + escapeXml(alt.id) + '">' +
+          escapeXml(alt.text) + '</description>' : '';
+      qrSvg += '<rect width="100%" height="100%" fill="white" cx="0" cy="0"/>';
+      qrSvg += '<path d="';
+
+      for (r = 0; r < _this.getModuleCount(); r += 1) {
+        mr = r * cellSize + margin;
+        for (c = 0; c < _this.getModuleCount(); c += 1) {
+          if (_this.isDark(r, c) ) {
+            mc = c*cellSize+margin;
+            qrSvg += 'M' + mc + ',' + mr + rect;
+          }
+        }
+      }
+
+      qrSvg += '" stroke="transparent" fill="black"/>';
+      qrSvg += '</svg>';
+
+      return qrSvg;
+    };
+
+    _this.createDataURL = function(cellSize, margin) {
+
+      cellSize = cellSize || 2;
+      margin = (typeof margin == 'undefined')? cellSize * 4 : margin;
+
+      var size = _this.getModuleCount() * cellSize + margin * 2;
+      var min = margin;
+      var max = size - margin;
+
+      return createDataURL(size, size, function(x, y) {
+        if (min <= x && x < max && min <= y && y < max) {
+          var c = Math.floor( (x - min) / cellSize);
+          var r = Math.floor( (y - min) / cellSize);
+          return _this.isDark(r, c)? 0 : 1;
+        } else {
+          return 1;
+        }
+      } );
+    };
+
+    _this.createImgTag = function(cellSize, margin, alt) {
+
+      cellSize = cellSize || 2;
+      margin = (typeof margin == 'undefined')? cellSize * 4 : margin;
+
+      var size = _this.getModuleCount() * cellSize + margin * 2;
+
+      var img = '';
+      img += '<img';
+      img += '\u0020src="';
+      img += _this.createDataURL(cellSize, margin);
+      img += '"';
+      img += '\u0020width="';
+      img += size;
+      img += '"';
+      img += '\u0020height="';
+      img += size;
+      img += '"';
+      if (alt) {
+        img += '\u0020alt="';
+        img += escapeXml(alt);
+        img += '"';
+      }
+      img += '/>';
+
+      return img;
+    };
+
+    var escapeXml = function(s) {
+      var escaped = '';
+      for (var i = 0; i < s.length; i += 1) {
+        var c = s.charAt(i);
+        switch(c) {
+        case '<': escaped += '&lt;'; break;
+        case '>': escaped += '&gt;'; break;
+        case '&': escaped += '&amp;'; break;
+        case '"': escaped += '&quot;'; break;
+        default : escaped += c; break;
+        }
+      }
+      return escaped;
+    };
+
+    var _createHalfASCII = function(margin) {
+      var cellSize = 1;
+      margin = (typeof margin == 'undefined')? cellSize * 2 : margin;
+
+      var size = _this.getModuleCount() * cellSize + margin * 2;
+      var min = margin;
+      var max = size - margin;
+
+      var y, x, r1, r2, p;
+
+      var blocks = {
+        '██': '█',
+        '█ ': '▀',
+        ' █': '▄',
+        '  ': ' '
+      };
+
+      var blocksLastLineNoMargin = {
+        '██': '▀',
+        '█ ': '▀',
+        ' █': ' ',
+        '  ': ' '
+      };
+
+      var ascii = '';
+      for (y = 0; y < size; y += 2) {
+        r1 = Math.floor((y - min) / cellSize);
+        r2 = Math.floor((y + 1 - min) / cellSize);
+        for (x = 0; x < size; x += 1) {
+          p = '█';
+
+          if (min <= x && x < max && min <= y && y < max && _this.isDark(r1, Math.floor((x - min) / cellSize))) {
+            p = ' ';
+          }
+
+          if (min <= x && x < max && min <= y+1 && y+1 < max && _this.isDark(r2, Math.floor((x - min) / cellSize))) {
+            p += ' ';
+          }
+          else {
+            p += '█';
+          }
+
+          // Output 2 characters per pixel, to create full square. 1 character per pixels gives only half width of square.
+          ascii += (margin < 1 && y+1 >= max) ? blocksLastLineNoMargin[p] : blocks[p];
+        }
+
+        ascii += '\n';
+      }
+
+      if (size % 2 && margin > 0) {
+        return ascii.substring(0, ascii.length - size - 1) + Array(size+1).join('▀');
+      }
+
+      return ascii.substring(0, ascii.length-1);
+    };
+
+    _this.createASCII = function(cellSize, margin) {
+      cellSize = cellSize || 1;
+
+      if (cellSize < 2) {
+        return _createHalfASCII(margin);
+      }
+
+      cellSize -= 1;
+      margin = (typeof margin == 'undefined')? cellSize * 2 : margin;
+
+      var size = _this.getModuleCount() * cellSize + margin * 2;
+      var min = margin;
+      var max = size - margin;
+
+      var y, x, r, p;
+
+      var white = Array(cellSize+1).join('██');
+      var black = Array(cellSize+1).join('  ');
+
+      var ascii = '';
+      var line = '';
+      for (y = 0; y < size; y += 1) {
+        r = Math.floor( (y - min) / cellSize);
+        line = '';
+        for (x = 0; x < size; x += 1) {
+          p = 1;
+
+          if (min <= x && x < max && min <= y && y < max && _this.isDark(r, Math.floor((x - min) / cellSize))) {
+            p = 0;
+          }
+
+          // Output 2 characters per pixel, to create full square. 1 character per pixels gives only half width of square.
+          line += p ? white : black;
+        }
+
+        for (r = 0; r < cellSize; r += 1) {
+          ascii += line + '\n';
+        }
+      }
+
+      return ascii.substring(0, ascii.length-1);
+    };
+
+    _this.renderTo2dContext = function(context, cellSize) {
+      cellSize = cellSize || 2;
+      var length = _this.getModuleCount();
+      for (var row = 0; row < length; row++) {
+        for (var col = 0; col < length; col++) {
+          context.fillStyle = _this.isDark(row, col) ? 'black' : 'white';
+          context.fillRect(col * cellSize, row * cellSize, cellSize, cellSize);
+        }
+      }
+    }
+
+    return _this;
+  };
+
+  //---------------------------------------------------------------------
+  // qrcode.stringToBytes
+  //---------------------------------------------------------------------
+
+  qrcode.stringToBytesFuncs = {
+    'default' : function(s) {
+      var bytes = [];
+      for (var i = 0; i < s.length; i += 1) {
+        var c = s.charCodeAt(i);
+        bytes.push(c & 0xff);
+      }
+      return bytes;
+    }
+  };
+
+  qrcode.stringToBytes = qrcode.stringToBytesFuncs['default'];
+
+  //---------------------------------------------------------------------
+  // qrcode.createStringToBytes
+  //---------------------------------------------------------------------
+
+  /**
+   * @param unicodeData base64 string of byte array.
+   * [16bit Unicode],[16bit Bytes], ...
+   * @param numChars
+   */
+  qrcode.createStringToBytes = function(unicodeData, numChars) {
+
+    // create conversion map.
+
+    var unicodeMap = function() {
+
+      var bin = base64DecodeInputStream(unicodeData);
+      var read = function() {
+        var b = bin.read();
+        if (b == -1) throw 'eof';
+        return b;
+      };
+
+      var count = 0;
+      var unicodeMap = {};
+      while (true) {
+        var b0 = bin.read();
+        if (b0 == -1) break;
+        var b1 = read();
+        var b2 = read();
+        var b3 = read();
+        var k = String.fromCharCode( (b0 << 8) | b1);
+        var v = (b2 << 8) | b3;
+        unicodeMap[k] = v;
+        count += 1;
+      }
+      if (count != numChars) {
+        throw count + ' != ' + numChars;
+      }
+
+      return unicodeMap;
+    }();
+
+    var unknownChar = '?'.charCodeAt(0);
+
+    return function(s) {
+      var bytes = [];
+      for (var i = 0; i < s.length; i += 1) {
+        var c = s.charCodeAt(i);
+        if (c < 128) {
+          bytes.push(c);
+        } else {
+          var b = unicodeMap[s.charAt(i)];
+          if (typeof b == 'number') {
+            if ( (b & 0xff) == b) {
+              // 1byte
+              bytes.push(b);
+            } else {
+              // 2bytes
+              bytes.push(b >>> 8);
+              bytes.push(b & 0xff);
+            }
+          } else {
+            bytes.push(unknownChar);
+          }
+        }
+      }
+      return bytes;
+    };
+  };
+
+  //---------------------------------------------------------------------
+  // QRMode
+  //---------------------------------------------------------------------
+
+  var QRMode = {
+    MODE_NUMBER :    1 << 0,
+    MODE_ALPHA_NUM : 1 << 1,
+    MODE_8BIT_BYTE : 1 << 2,
+    MODE_KANJI :     1 << 3
+  };
+
+  //---------------------------------------------------------------------
+  // QRErrorCorrectionLevel
+  //---------------------------------------------------------------------
+
+  var QRErrorCorrectionLevel = {
+    L : 1,
+    M : 0,
+    Q : 3,
+    H : 2
+  };
+
+  //---------------------------------------------------------------------
+  // QRMaskPattern
+  //---------------------------------------------------------------------
+
+  var QRMaskPattern = {
+    PATTERN000 : 0,
+    PATTERN001 : 1,
+    PATTERN010 : 2,
+    PATTERN011 : 3,
+    PATTERN100 : 4,
+    PATTERN101 : 5,
+    PATTERN110 : 6,
+    PATTERN111 : 7
+  };
+
+  //---------------------------------------------------------------------
+  // QRUtil
+  //---------------------------------------------------------------------
+
+  var QRUtil = function() {
+
+    var PATTERN_POSITION_TABLE = [
+      [],
+      [6, 18],
+      [6, 22],
+      [6, 26],
+      [6, 30],
+      [6, 34],
+      [6, 22, 38],
+      [6, 24, 42],
+      [6, 26, 46],
+      [6, 28, 50],
+      [6, 30, 54],
+      [6, 32, 58],
+      [6, 34, 62],
+      [6, 26, 46, 66],
+      [6, 26, 48, 70],
+      [6, 26, 50, 74],
+      [6, 30, 54, 78],
+      [6, 30, 56, 82],
+      [6, 30, 58, 86],
+      [6, 34, 62, 90],
+      [6, 28, 50, 72, 94],
+      [6, 26, 50, 74, 98],
+      [6, 30, 54, 78, 102],
+      [6, 28, 54, 80, 106],
+      [6, 32, 58, 84, 110],
+      [6, 30, 58, 86, 114],
+      [6, 34, 62, 90, 118],
+      [6, 26, 50, 74, 98, 122],
+      [6, 30, 54, 78, 102, 126],
+      [6, 26, 52, 78, 104, 130],
+      [6, 30, 56, 82, 108, 134],
+      [6, 34, 60, 86, 112, 138],
+      [6, 30, 58, 86, 114, 142],
+      [6, 34, 62, 90, 118, 146],
+      [6, 30, 54, 78, 102, 126, 150],
+      [6, 24, 50, 76, 102, 128, 154],
+      [6, 28, 54, 80, 106, 132, 158],
+      [6, 32, 58, 84, 110, 136, 162],
+      [6, 26, 54, 82, 110, 138, 166],
+      [6, 30, 58, 86, 114, 142, 170]
+    ];
+    var G15 = (1 << 10) | (1 << 8) | (1 << 5) | (1 << 4) | (1 << 2) | (1 << 1) | (1 << 0);
+    var G18 = (1 << 12) | (1 << 11) | (1 << 10) | (1 << 9) | (1 << 8) | (1 << 5) | (1 << 2) | (1 << 0);
+    var G15_MASK = (1 << 14) | (1 << 12) | (1 << 10) | (1 << 4) | (1 << 1);
+
+    var _this = {};
+
+    var getBCHDigit = function(data) {
+      var digit = 0;
+      while (data != 0) {
+        digit += 1;
+        data >>>= 1;
+      }
+      return digit;
+    };
+
+    _this.getBCHTypeInfo = function(data) {
+      var d = data << 10;
+      while (getBCHDigit(d) - getBCHDigit(G15) >= 0) {
+        d ^= (G15 << (getBCHDigit(d) - getBCHDigit(G15) ) );
+      }
+      return ( (data << 10) | d) ^ G15_MASK;
+    };
+
+    _this.getBCHTypeNumber = function(data) {
+      var d = data << 12;
+      while (getBCHDigit(d) - getBCHDigit(G18) >= 0) {
+        d ^= (G18 << (getBCHDigit(d) - getBCHDigit(G18) ) );
+      }
+      return (data << 12) | d;
+    };
+
+    _this.getPatternPosition = function(typeNumber) {
+      return PATTERN_POSITION_TABLE[typeNumber - 1];
+    };
+
+    _this.getMaskFunction = function(maskPattern) {
+
+      switch (maskPattern) {
+
+      case QRMaskPattern.PATTERN000 :
+        return function(i, j) { return (i + j) % 2 == 0; };
+      case QRMaskPattern.PATTERN001 :
+        return function(i, j) { return i % 2 == 0; };
+      case QRMaskPattern.PATTERN010 :
+        return function(i, j) { return j % 3 == 0; };
+      case QRMaskPattern.PATTERN011 :
+        return function(i, j) { return (i + j) % 3 == 0; };
+      case QRMaskPattern.PATTERN100 :
+        return function(i, j) { return (Math.floor(i / 2) + Math.floor(j / 3) ) % 2 == 0; };
+      case QRMaskPattern.PATTERN101 :
+        return function(i, j) { return (i * j) % 2 + (i * j) % 3 == 0; };
+      case QRMaskPattern.PATTERN110 :
+        return function(i, j) { return ( (i * j) % 2 + (i * j) % 3) % 2 == 0; };
+      case QRMaskPattern.PATTERN111 :
+        return function(i, j) { return ( (i * j) % 3 + (i + j) % 2) % 2 == 0; };
+
+      default :
+        throw 'bad maskPattern:' + maskPattern;
+      }
+    };
+
+    _this.getErrorCorrectPolynomial = function(errorCorrectLength) {
+      var a = qrPolynomial([1], 0);
+      for (var i = 0; i < errorCorrectLength; i += 1) {
+        a = a.multiply(qrPolynomial([1, QRMath.gexp(i)], 0) );
+      }
+      return a;
+    };
+
+    _this.getLengthInBits = function(mode, type) {
+
+      if (1 <= type && type < 10) {
+
+        // 1 - 9
+
+        switch(mode) {
+        case QRMode.MODE_NUMBER    : return 10;
+        case QRMode.MODE_ALPHA_NUM : return 9;
+        case QRMode.MODE_8BIT_BYTE : return 8;
+        case QRMode.MODE_KANJI     : return 8;
+        default :
+          throw 'mode:' + mode;
+        }
+
+      } else if (type < 27) {
+
+        // 10 - 26
+
+        switch(mode) {
+        case QRMode.MODE_NUMBER    : return 12;
+        case QRMode.MODE_ALPHA_NUM : return 11;
+        case QRMode.MODE_8BIT_BYTE : return 16;
+        case QRMode.MODE_KANJI     : return 10;
+        default :
+          throw 'mode:' + mode;
+        }
+
+      } else if (type < 41) {
+
+        // 27 - 40
+
+        switch(mode) {
+        case QRMode.MODE_NUMBER    : return 14;
+        case QRMode.MODE_ALPHA_NUM : return 13;
+        case QRMode.MODE_8BIT_BYTE : return 16;
+        case QRMode.MODE_KANJI     : return 12;
+        default :
+          throw 'mode:' + mode;
+        }
+
+      } else {
+        throw 'type:' + type;
+      }
+    };
+
+    _this.getLostPoint = function(qrcode) {
+
+      var moduleCount = qrcode.getModuleCount();
+
+      var lostPoint = 0;
+
+      // LEVEL1
+
+      for (var row = 0; row < moduleCount; row += 1) {
+        for (var col = 0; col < moduleCount; col += 1) {
+
+          var sameCount = 0;
+          var dark = qrcode.isDark(row, col);
+
+          for (var r = -1; r <= 1; r += 1) {
+
+            if (row + r < 0 || moduleCount <= row + r) {
+              continue;
+            }
+
+            for (var c = -1; c <= 1; c += 1) {
+
+              if (col + c < 0 || moduleCount <= col + c) {
+                continue;
+              }
+
+              if (r == 0 && c == 0) {
+                continue;
+              }
+
+              if (dark == qrcode.isDark(row + r, col + c) ) {
+                sameCount += 1;
+              }
+            }
+          }
+
+          if (sameCount > 5) {
+            lostPoint += (3 + sameCount - 5);
+          }
+        }
+      };
+
+      // LEVEL2
+
+      for (var row = 0; row < moduleCount - 1; row += 1) {
+        for (var col = 0; col < moduleCount - 1; col += 1) {
+          var count = 0;
+          if (qrcode.isDark(row, col) ) count += 1;
+          if (qrcode.isDark(row + 1, col) ) count += 1;
+          if (qrcode.isDark(row, col + 1) ) count += 1;
+          if (qrcode.isDark(row + 1, col + 1) ) count += 1;
+          if (count == 0 || count == 4) {
+            lostPoint += 3;
+          }
+        }
+      }
+
+      // LEVEL3
+
+      for (var row = 0; row < moduleCount; row += 1) {
+        for (var col = 0; col < moduleCount - 6; col += 1) {
+          if (qrcode.isDark(row, col)
+              && !qrcode.isDark(row, col + 1)
+              &&  qrcode.isDark(row, col + 2)
+              &&  qrcode.isDark(row, col + 3)
+              &&  qrcode.isDark(row, col + 4)
+              && !qrcode.isDark(row, col + 5)
+              &&  qrcode.isDark(row, col + 6) ) {
+            lostPoint += 40;
+          }
+        }
+      }
+
+      for (var col = 0; col < moduleCount; col += 1) {
+        for (var row = 0; row < moduleCount - 6; row += 1) {
+          if (qrcode.isDark(row, col)
+              && !qrcode.isDark(row + 1, col)
+              &&  qrcode.isDark(row + 2, col)
+              &&  qrcode.isDark(row + 3, col)
+              &&  qrcode.isDark(row + 4, col)
+              && !qrcode.isDark(row + 5, col)
+              &&  qrcode.isDark(row + 6, col) ) {
+            lostPoint += 40;
+          }
+        }
+      }
+
+      // LEVEL4
+
+      var darkCount = 0;
+
+      for (var col = 0; col < moduleCount; col += 1) {
+        for (var row = 0; row < moduleCount; row += 1) {
+          if (qrcode.isDark(row, col) ) {
+            darkCount += 1;
+          }
+        }
+      }
+
+      var ratio = Math.abs(100 * darkCount / moduleCount / moduleCount - 50) / 5;
+      lostPoint += ratio * 10;
+
+      return lostPoint;
+    };
+
+    return _this;
+  }();
+
+  //---------------------------------------------------------------------
+  // QRMath
+  //---------------------------------------------------------------------
+
+  var QRMath = function() {
+
+    var EXP_TABLE = new Array(256);
+    var LOG_TABLE = new Array(256);
+
+    // initialize tables
+    for (var i = 0; i < 8; i += 1) {
+      EXP_TABLE[i] = 1 << i;
+    }
+    for (var i = 8; i < 256; i += 1) {
+      EXP_TABLE[i] = EXP_TABLE[i - 4]
+        ^ EXP_TABLE[i - 5]
+        ^ EXP_TABLE[i - 6]
+        ^ EXP_TABLE[i - 8];
+    }
+    for (var i = 0; i < 255; i += 1) {
+      LOG_TABLE[EXP_TABLE[i] ] = i;
+    }
+
+    var _this = {};
+
+    _this.glog = function(n) {
+
+      if (n < 1) {
+        throw 'glog(' + n + ')';
+      }
+
+      return LOG_TABLE[n];
+    };
+
+    _this.gexp = function(n) {
+
+      while (n < 0) {
+        n += 255;
+      }
+
+      while (n >= 256) {
+        n -= 255;
+      }
+
+      return EXP_TABLE[n];
+    };
+
+    return _this;
+  }();
+
+  //---------------------------------------------------------------------
+  // qrPolynomial
+  //---------------------------------------------------------------------
+
+  function qrPolynomial(num, shift) {
+
+    if (typeof num.length == 'undefined') {
+      throw num.length + '/' + shift;
+    }
+
+    var _num = function() {
+      var offset = 0;
+      while (offset < num.length && num[offset] == 0) {
+        offset += 1;
+      }
+      var _num = new Array(num.length - offset + shift);
+      for (var i = 0; i < num.length - offset; i += 1) {
+        _num[i] = num[i + offset];
+      }
+      return _num;
+    }();
+
+    var _this = {};
+
+    _this.getAt = function(index) {
+      return _num[index];
+    };
+
+    _this.getLength = function() {
+      return _num.length;
+    };
+
+    _this.multiply = function(e) {
+
+      var num = new Array(_this.getLength() + e.getLength() - 1);
+
+      for (var i = 0; i < _this.getLength(); i += 1) {
+        for (var j = 0; j < e.getLength(); j += 1) {
+          num[i + j] ^= QRMath.gexp(QRMath.glog(_this.getAt(i) ) + QRMath.glog(e.getAt(j) ) );
+        }
+      }
+
+      return qrPolynomial(num, 0);
+    };
+
+    _this.mod = function(e) {
+
+      if (_this.getLength() - e.getLength() < 0) {
+        return _this;
+      }
+
+      var ratio = QRMath.glog(_this.getAt(0) ) - QRMath.glog(e.getAt(0) );
+
+      var num = new Array(_this.getLength() );
+      for (var i = 0; i < _this.getLength(); i += 1) {
+        num[i] = _this.getAt(i);
+      }
+
+      for (var i = 0; i < e.getLength(); i += 1) {
+        num[i] ^= QRMath.gexp(QRMath.glog(e.getAt(i) ) + ratio);
+      }
+
+      // recursive call
+      return qrPolynomial(num, 0).mod(e);
+    };
+
+    return _this;
+  };
+
+  //---------------------------------------------------------------------
+  // QRRSBlock
+  //---------------------------------------------------------------------
+
+  var QRRSBlock = function() {
+
+    var RS_BLOCK_TABLE = [
+
+      // L
+      // M
+      // Q
+      // H
+
+      // 1
+      [1, 26, 19],
+      [1, 26, 16],
+      [1, 26, 13],
+      [1, 26, 9],
+
+      // 2
+      [1, 44, 34],
+      [1, 44, 28],
+      [1, 44, 22],
+      [1, 44, 16],
+
+      // 3
+      [1, 70, 55],
+      [1, 70, 44],
+      [2, 35, 17],
+      [2, 35, 13],
+
+      // 4
+      [1, 100, 80],
+      [2, 50, 32],
+      [2, 50, 24],
+      [4, 25, 9],
+
+      // 5
+      [1, 134, 108],
+      [2, 67, 43],
+      [2, 33, 15, 2, 34, 16],
+      [2, 33, 11, 2, 34, 12],
+
+      // 6
+      [2, 86, 68],
+      [4, 43, 27],
+      [4, 43, 19],
+      [4, 43, 15],
+
+      // 7
+      [2, 98, 78],
+      [4, 49, 31],
+      [2, 32, 14, 4, 33, 15],
+      [4, 39, 13, 1, 40, 14],
+
+      // 8
+      [2, 121, 97],
+      [2, 60, 38, 2, 61, 39],
+      [4, 40, 18, 2, 41, 19],
+      [4, 40, 14, 2, 41, 15],
+
+      // 9
+      [2, 146, 116],
+      [3, 58, 36, 2, 59, 37],
+      [4, 36, 16, 4, 37, 17],
+      [4, 36, 12, 4, 37, 13],
+
+      // 10
+      [2, 86, 68, 2, 87, 69],
+      [4, 69, 43, 1, 70, 44],
+      [6, 43, 19, 2, 44, 20],
+      [6, 43, 15, 2, 44, 16],
+
+      // 11
+      [4, 101, 81],
+      [1, 80, 50, 4, 81, 51],
+      [4, 50, 22, 4, 51, 23],
+      [3, 36, 12, 8, 37, 13],
+
+      // 12
+      [2, 116, 92, 2, 117, 93],
+      [6, 58, 36, 2, 59, 37],
+      [4, 46, 20, 6, 47, 21],
+      [7, 42, 14, 4, 43, 15],
+
+      // 13
+      [4, 133, 107],
+      [8, 59, 37, 1, 60, 38],
+      [8, 44, 20, 4, 45, 21],
+      [12, 33, 11, 4, 34, 12],
+
+      // 14
+      [3, 145, 115, 1, 146, 116],
+      [4, 64, 40, 5, 65, 41],
+      [11, 36, 16, 5, 37, 17],
+      [11, 36, 12, 5, 37, 13],
+
+      // 15
+      [5, 109, 87, 1, 110, 88],
+      [5, 65, 41, 5, 66, 42],
+      [5, 54, 24, 7, 55, 25],
+      [11, 36, 12, 7, 37, 13],
+
+      // 16
+      [5, 122, 98, 1, 123, 99],
+      [7, 73, 45, 3, 74, 46],
+      [15, 43, 19, 2, 44, 20],
+      [3, 45, 15, 13, 46, 16],
+
+      // 17
+      [1, 135, 107, 5, 136, 108],
+      [10, 74, 46, 1, 75, 47],
+      [1, 50, 22, 15, 51, 23],
+      [2, 42, 14, 17, 43, 15],
+
+      // 18
+      [5, 150, 120, 1, 151, 121],
+      [9, 69, 43, 4, 70, 44],
+      [17, 50, 22, 1, 51, 23],
+      [2, 42, 14, 19, 43, 15],
+
+      // 19
+      [3, 141, 113, 4, 142, 114],
+      [3, 70, 44, 11, 71, 45],
+      [17, 47, 21, 4, 48, 22],
+      [9, 39, 13, 16, 40, 14],
+
+      // 20
+      [3, 135, 107, 5, 136, 108],
+      [3, 67, 41, 13, 68, 42],
+      [15, 54, 24, 5, 55, 25],
+      [15, 43, 15, 10, 44, 16],
+
+      // 21
+      [4, 144, 116, 4, 145, 117],
+      [17, 68, 42],
+      [17, 50, 22, 6, 51, 23],
+      [19, 46, 16, 6, 47, 17],
+
+      // 22
+      [2, 139, 111, 7, 140, 112],
+      [17, 74, 46],
+      [7, 54, 24, 16, 55, 25],
+      [34, 37, 13],
+
+      // 23
+      [4, 151, 121, 5, 152, 122],
+      [4, 75, 47, 14, 76, 48],
+      [11, 54, 24, 14, 55, 25],
+      [16, 45, 15, 14, 46, 16],
+
+      // 24
+      [6, 147, 117, 4, 148, 118],
+      [6, 73, 45, 14, 74, 46],
+      [11, 54, 24, 16, 55, 25],
+      [30, 46, 16, 2, 47, 17],
+
+      // 25
+      [8, 132, 106, 4, 133, 107],
+      [8, 75, 47, 13, 76, 48],
+      [7, 54, 24, 22, 55, 25],
+      [22, 45, 15, 13, 46, 16],
+
+      // 26
+      [10, 142, 114, 2, 143, 115],
+      [19, 74, 46, 4, 75, 47],
+      [28, 50, 22, 6, 51, 23],
+      [33, 46, 16, 4, 47, 17],
+
+      // 27
+      [8, 152, 122, 4, 153, 123],
+      [22, 73, 45, 3, 74, 46],
+      [8, 53, 23, 26, 54, 24],
+      [12, 45, 15, 28, 46, 16],
+
+      // 28
+      [3, 147, 117, 10, 148, 118],
+      [3, 73, 45, 23, 74, 46],
+      [4, 54, 24, 31, 55, 25],
+      [11, 45, 15, 31, 46, 16],
+
+      // 29
+      [7, 146, 116, 7, 147, 117],
+      [21, 73, 45, 7, 74, 46],
+      [1, 53, 23, 37, 54, 24],
+      [19, 45, 15, 26, 46, 16],
+
+      // 30
+      [5, 145, 115, 10, 146, 116],
+      [19, 75, 47, 10, 76, 48],
+      [15, 54, 24, 25, 55, 25],
+      [23, 45, 15, 25, 46, 16],
+
+      // 31
+      [13, 145, 115, 3, 146, 116],
+      [2, 74, 46, 29, 75, 47],
+      [42, 54, 24, 1, 55, 25],
+      [23, 45, 15, 28, 46, 16],
+
+      // 32
+      [17, 145, 115],
+      [10, 74, 46, 23, 75, 47],
+      [10, 54, 24, 35, 55, 25],
+      [19, 45, 15, 35, 46, 16],
+
+      // 33
+      [17, 145, 115, 1, 146, 116],
+      [14, 74, 46, 21, 75, 47],
+      [29, 54, 24, 19, 55, 25],
+      [11, 45, 15, 46, 46, 16],
+
+      // 34
+      [13, 145, 115, 6, 146, 116],
+      [14, 74, 46, 23, 75, 47],
+      [44, 54, 24, 7, 55, 25],
+      [59, 46, 16, 1, 47, 17],
+
+      // 35
+      [12, 151, 121, 7, 152, 122],
+      [12, 75, 47, 26, 76, 48],
+      [39, 54, 24, 14, 55, 25],
+      [22, 45, 15, 41, 46, 16],
+
+      // 36
+      [6, 151, 121, 14, 152, 122],
+      [6, 75, 47, 34, 76, 48],
+      [46, 54, 24, 10, 55, 25],
+      [2, 45, 15, 64, 46, 16],
+
+      // 37
+      [17, 152, 122, 4, 153, 123],
+      [29, 74, 46, 14, 75, 47],
+      [49, 54, 24, 10, 55, 25],
+      [24, 45, 15, 46, 46, 16],
+
+      // 38
+      [4, 152, 122, 18, 153, 123],
+      [13, 74, 46, 32, 75, 47],
+      [48, 54, 24, 14, 55, 25],
+      [42, 45, 15, 32, 46, 16],
+
+      // 39
+      [20, 147, 117, 4, 148, 118],
+      [40, 75, 47, 7, 76, 48],
+      [43, 54, 24, 22, 55, 25],
+      [10, 45, 15, 67, 46, 16],
+
+      // 40
+      [19, 148, 118, 6, 149, 119],
+      [18, 75, 47, 31, 76, 48],
+      [34, 54, 24, 34, 55, 25],
+      [20, 45, 15, 61, 46, 16]
+    ];
+
+    var qrRSBlock = function(totalCount, dataCount) {
+      var _this = {};
+      _this.totalCount = totalCount;
+      _this.dataCount = dataCount;
+      return _this;
+    };
+
+    var _this = {};
+
+    var getRsBlockTable = function(typeNumber, errorCorrectionLevel) {
+
+      switch(errorCorrectionLevel) {
+      case QRErrorCorrectionLevel.L :
+        return RS_BLOCK_TABLE[(typeNumber - 1) * 4 + 0];
+      case QRErrorCorrectionLevel.M :
+        return RS_BLOCK_TABLE[(typeNumber - 1) * 4 + 1];
+      case QRErrorCorrectionLevel.Q :
+        return RS_BLOCK_TABLE[(typeNumber - 1) * 4 + 2];
+      case QRErrorCorrectionLevel.H :
+        return RS_BLOCK_TABLE[(typeNumber - 1) * 4 + 3];
+      default :
+        return undefined;
+      }
+    };
+
+    _this.getRSBlocks = function(typeNumber, errorCorrectionLevel) {
+
+      var rsBlock = getRsBlockTable(typeNumber, errorCorrectionLevel);
+
+      if (typeof rsBlock == 'undefined') {
+        throw 'bad rs block @ typeNumber:' + typeNumber +
+            '/errorCorrectionLevel:' + errorCorrectionLevel;
+      }
+
+      var length = rsBlock.length / 3;
+
+      var list = [];
+
+      for (var i = 0; i < length; i += 1) {
+
+        var count = rsBlock[i * 3 + 0];
+        var totalCount = rsBlock[i * 3 + 1];
+        var dataCount = rsBlock[i * 3 + 2];
+
+        for (var j = 0; j < count; j += 1) {
+          list.push(qrRSBlock(totalCount, dataCount) );
+        }
+      }
+
+      return list;
+    };
+
+    return _this;
+  }();
+
+  //---------------------------------------------------------------------
+  // qrBitBuffer
+  //---------------------------------------------------------------------
+
+  var qrBitBuffer = function() {
+
+    var _buffer = [];
+    var _length = 0;
+
+    var _this = {};
+
+    _this.getBuffer = function() {
+      return _buffer;
+    };
+
+    _this.getAt = function(index) {
+      var bufIndex = Math.floor(index / 8);
+      return ( (_buffer[bufIndex] >>> (7 - index % 8) ) & 1) == 1;
+    };
+
+    _this.put = function(num, length) {
+      for (var i = 0; i < length; i += 1) {
+        _this.putBit( ( (num >>> (length - i - 1) ) & 1) == 1);
+      }
+    };
+
+    _this.getLengthInBits = function() {
+      return _length;
+    };
+
+    _this.putBit = function(bit) {
+
+      var bufIndex = Math.floor(_length / 8);
+      if (_buffer.length <= bufIndex) {
+        _buffer.push(0);
+      }
+
+      if (bit) {
+        _buffer[bufIndex] |= (0x80 >>> (_length % 8) );
+      }
+
+      _length += 1;
+    };
+
+    return _this;
+  };
+
+  //---------------------------------------------------------------------
+  // qrNumber
+  //---------------------------------------------------------------------
+
+  var qrNumber = function(data) {
+
+    var _mode = QRMode.MODE_NUMBER;
+    var _data = data;
+
+    var _this = {};
+
+    _this.getMode = function() {
+      return _mode;
+    };
+
+    _this.getLength = function(buffer) {
+      return _data.length;
+    };
+
+    _this.write = function(buffer) {
+
+      var data = _data;
+
+      var i = 0;
+
+      while (i + 2 < data.length) {
+        buffer.put(strToNum(data.substring(i, i + 3) ), 10);
+        i += 3;
+      }
+
+      if (i < data.length) {
+        if (data.length - i == 1) {
+          buffer.put(strToNum(data.substring(i, i + 1) ), 4);
+        } else if (data.length - i == 2) {
+          buffer.put(strToNum(data.substring(i, i + 2) ), 7);
+        }
+      }
+    };
+
+    var strToNum = function(s) {
+      var num = 0;
+      for (var i = 0; i < s.length; i += 1) {
+        num = num * 10 + chatToNum(s.charAt(i) );
+      }
+      return num;
+    };
+
+    var chatToNum = function(c) {
+      if ('0' <= c && c <= '9') {
+        return c.charCodeAt(0) - '0'.charCodeAt(0);
+      }
+      throw 'illegal char :' + c;
+    };
+
+    return _this;
+  };
+
+  //---------------------------------------------------------------------
+  // qrAlphaNum
+  //---------------------------------------------------------------------
+
+  var qrAlphaNum = function(data) {
+
+    var _mode = QRMode.MODE_ALPHA_NUM;
+    var _data = data;
+
+    var _this = {};
+
+    _this.getMode = function() {
+      return _mode;
+    };
+
+    _this.getLength = function(buffer) {
+      return _data.length;
+    };
+
+    _this.write = function(buffer) {
+
+      var s = _data;
+
+      var i = 0;
+
+      while (i + 1 < s.length) {
+        buffer.put(
+          getCode(s.charAt(i) ) * 45 +
+          getCode(s.charAt(i + 1) ), 11);
+        i += 2;
+      }
+
+      if (i < s.length) {
+        buffer.put(getCode(s.charAt(i) ), 6);
+      }
+    };
+
+    var getCode = function(c) {
+
+      if ('0' <= c && c <= '9') {
+        return c.charCodeAt(0) - '0'.charCodeAt(0);
+      } else if ('A' <= c && c <= 'Z') {
+        return c.charCodeAt(0) - 'A'.charCodeAt(0) + 10;
+      } else {
+        switch (c) {
+        case ' ' : return 36;
+        case '$' : return 37;
+        case '%' : return 38;
+        case '*' : return 39;
+        case '+' : return 40;
+        case '-' : return 41;
+        case '.' : return 42;
+        case '/' : return 43;
+        case ':' : return 44;
+        default :
+          throw 'illegal char :' + c;
+        }
+      }
+    };
+
+    return _this;
+  };
+
+  //---------------------------------------------------------------------
+  // qr8BitByte
+  //---------------------------------------------------------------------
+
+  var qr8BitByte = function(data) {
+
+    var _mode = QRMode.MODE_8BIT_BYTE;
+    var _data = data;
+    var _bytes = qrcode.stringToBytes(data);
+
+    var _this = {};
+
+    _this.getMode = function() {
+      return _mode;
+    };
+
+    _this.getLength = function(buffer) {
+      return _bytes.length;
+    };
+
+    _this.write = function(buffer) {
+      for (var i = 0; i < _bytes.length; i += 1) {
+        buffer.put(_bytes[i], 8);
+      }
+    };
+
+    return _this;
+  };
+
+  //---------------------------------------------------------------------
+  // qrKanji
+  //---------------------------------------------------------------------
+
+  var qrKanji = function(data) {
+
+    var _mode = QRMode.MODE_KANJI;
+    var _data = data;
+
+    var stringToBytes = qrcode.stringToBytesFuncs['SJIS'];
+    if (!stringToBytes) {
+      throw 'sjis not supported.';
+    }
+    !function(c, code) {
+      // self test for sjis support.
+      var test = stringToBytes(c);
+      if (test.length != 2 || ( (test[0] << 8) | test[1]) != code) {
+        throw 'sjis not supported.';
+      }
+    }('\u53cb', 0x9746);
+
+    var _bytes = stringToBytes(data);
+
+    var _this = {};
+
+    _this.getMode = function() {
+      return _mode;
+    };
+
+    _this.getLength = function(buffer) {
+      return ~~(_bytes.length / 2);
+    };
+
+    _this.write = function(buffer) {
+
+      var data = _bytes;
+
+      var i = 0;
+
+      while (i + 1 < data.length) {
+
+        var c = ( (0xff & data[i]) << 8) | (0xff & data[i + 1]);
+
+        if (0x8140 <= c && c <= 0x9FFC) {
+          c -= 0x8140;
+        } else if (0xE040 <= c && c <= 0xEBBF) {
+          c -= 0xC140;
+        } else {
+          throw 'illegal char at ' + (i + 1) + '/' + c;
+        }
+
+        c = ( (c >>> 8) & 0xff) * 0xC0 + (c & 0xff);
+
+        buffer.put(c, 13);
+
+        i += 2;
+      }
+
+      if (i < data.length) {
+        throw 'illegal char at ' + (i + 1);
+      }
+    };
+
+    return _this;
+  };
+
+  //=====================================================================
+  // GIF Support etc.
+  //
+
+  //---------------------------------------------------------------------
+  // byteArrayOutputStream
+  //---------------------------------------------------------------------
+
+  var byteArrayOutputStream = function() {
+
+    var _bytes = [];
+
+    var _this = {};
+
+    _this.writeByte = function(b) {
+      _bytes.push(b & 0xff);
+    };
+
+    _this.writeShort = function(i) {
+      _this.writeByte(i);
+      _this.writeByte(i >>> 8);
+    };
+
+    _this.writeBytes = function(b, off, len) {
+      off = off || 0;
+      len = len || b.length;
+      for (var i = 0; i < len; i += 1) {
+        _this.writeByte(b[i + off]);
+      }
+    };
+
+    _this.writeString = function(s) {
+      for (var i = 0; i < s.length; i += 1) {
+        _this.writeByte(s.charCodeAt(i) );
+      }
+    };
+
+    _this.toByteArray = function() {
+      return _bytes;
+    };
+
+    _this.toString = function() {
+      var s = '';
+      s += '[';
+      for (var i = 0; i < _bytes.length; i += 1) {
+        if (i > 0) {
+          s += ',';
+        }
+        s += _bytes[i];
+      }
+      s += ']';
+      return s;
+    };
+
+    return _this;
+  };
+
+  //---------------------------------------------------------------------
+  // base64EncodeOutputStream
+  //---------------------------------------------------------------------
+
+  var base64EncodeOutputStream = function() {
+
+    var _buffer = 0;
+    var _buflen = 0;
+    var _length = 0;
+    var _base64 = '';
+
+    var _this = {};
+
+    var writeEncoded = function(b) {
+      _base64 += String.fromCharCode(encode(b & 0x3f) );
+    };
+
+    var encode = function(n) {
+      if (n < 0) {
+        // error.
+      } else if (n < 26) {
+        return 0x41 + n;
+      } else if (n < 52) {
+        return 0x61 + (n - 26);
+      } else if (n < 62) {
+        return 0x30 + (n - 52);
+      } else if (n == 62) {
+        return 0x2b;
+      } else if (n == 63) {
+        return 0x2f;
+      }
+      throw 'n:' + n;
+    };
+
+    _this.writeByte = function(n) {
+
+      _buffer = (_buffer << 8) | (n & 0xff);
+      _buflen += 8;
+      _length += 1;
+
+      while (_buflen >= 6) {
+        writeEncoded(_buffer >>> (_buflen - 6) );
+        _buflen -= 6;
+      }
+    };
+
+    _this.flush = function() {
+
+      if (_buflen > 0) {
+        writeEncoded(_buffer << (6 - _buflen) );
+        _buffer = 0;
+        _buflen = 0;
+      }
+
+      if (_length % 3 != 0) {
+        // padding
+        var padlen = 3 - _length % 3;
+        for (var i = 0; i < padlen; i += 1) {
+          _base64 += '=';
+        }
+      }
+    };
+
+    _this.toString = function() {
+      return _base64;
+    };
+
+    return _this;
+  };
+
+  //---------------------------------------------------------------------
+  // base64DecodeInputStream
+  //---------------------------------------------------------------------
+
+  var base64DecodeInputStream = function(str) {
+
+    var _str = str;
+    var _pos = 0;
+    var _buffer = 0;
+    var _buflen = 0;
+
+    var _this = {};
+
+    _this.read = function() {
+
+      while (_buflen < 8) {
+
+        if (_pos >= _str.length) {
+          if (_buflen == 0) {
+            return -1;
+          }
+          throw 'unexpected end of file./' + _buflen;
+        }
+
+        var c = _str.charAt(_pos);
+        _pos += 1;
+
+        if (c == '=') {
+          _buflen = 0;
+          return -1;
+        } else if (c.match(/^\s$/) ) {
+          // ignore if whitespace.
+          continue;
+        }
+
+        _buffer = (_buffer << 6) | decode(c.charCodeAt(0) );
+        _buflen += 6;
+      }
+
+      var n = (_buffer >>> (_buflen - 8) ) & 0xff;
+      _buflen -= 8;
+      return n;
+    };
+
+    var decode = function(c) {
+      if (0x41 <= c && c <= 0x5a) {
+        return c - 0x41;
+      } else if (0x61 <= c && c <= 0x7a) {
+        return c - 0x61 + 26;
+      } else if (0x30 <= c && c <= 0x39) {
+        return c - 0x30 + 52;
+      } else if (c == 0x2b) {
+        return 62;
+      } else if (c == 0x2f) {
+        return 63;
+      } else {
+        throw 'c:' + c;
+      }
+    };
+
+    return _this;
+  };
+
+  //---------------------------------------------------------------------
+  // gifImage (B/W)
+  //---------------------------------------------------------------------
+
+  var gifImage = function(width, height) {
+
+    var _width = width;
+    var _height = height;
+    var _data = new Array(width * height);
+
+    var _this = {};
+
+    _this.setPixel = function(x, y, pixel) {
+      _data[y * _width + x] = pixel;
+    };
+
+    _this.write = function(out) {
+
+      //---------------------------------
+      // GIF Signature
+
+      out.writeString('GIF87a');
+
+      //---------------------------------
+      // Screen Descriptor
+
+      out.writeShort(_width);
+      out.writeShort(_height);
+
+      out.writeByte(0x80); // 2bit
+      out.writeByte(0);
+      out.writeByte(0);
+
+      //---------------------------------
+      // Global Color Map
+
+      // black
+      out.writeByte(0x00);
+      out.writeByte(0x00);
+      out.writeByte(0x00);
+
+      // white
+      out.writeByte(0xff);
+      out.writeByte(0xff);
+      out.writeByte(0xff);
+
+      //---------------------------------
+      // Image Descriptor
+
+      out.writeString(',');
+      out.writeShort(0);
+      out.writeShort(0);
+      out.writeShort(_width);
+      out.writeShort(_height);
+      out.writeByte(0);
+
+      //---------------------------------
+      // Local Color Map
+
+      //---------------------------------
+      // Raster Data
+
+      var lzwMinCodeSize = 2;
+      var raster = getLZWRaster(lzwMinCodeSize);
+
+      out.writeByte(lzwMinCodeSize);
+
+      var offset = 0;
+
+      while (raster.length - offset > 255) {
+        out.writeByte(255);
+        out.writeBytes(raster, offset, 255);
+        offset += 255;
+      }
+
+      out.writeByte(raster.length - offset);
+      out.writeBytes(raster, offset, raster.length - offset);
+      out.writeByte(0x00);
+
+      //---------------------------------
+      // GIF Terminator
+      out.writeString(';');
+    };
+
+    var bitOutputStream = function(out) {
+
+      var _out = out;
+      var _bitLength = 0;
+      var _bitBuffer = 0;
+
+      var _this = {};
+
+      _this.write = function(data, length) {
+
+        if ( (data >>> length) != 0) {
+          throw 'length over';
+        }
+
+        while (_bitLength + length >= 8) {
+          _out.writeByte(0xff & ( (data << _bitLength) | _bitBuffer) );
+          length -= (8 - _bitLength);
+          data >>>= (8 - _bitLength);
+          _bitBuffer = 0;
+          _bitLength = 0;
+        }
+
+        _bitBuffer = (data << _bitLength) | _bitBuffer;
+        _bitLength = _bitLength + length;
+      };
+
+      _this.flush = function() {
+        if (_bitLength > 0) {
+          _out.writeByte(_bitBuffer);
+        }
+      };
+
+      return _this;
+    };
+
+    var getLZWRaster = function(lzwMinCodeSize) {
+
+      var clearCode = 1 << lzwMinCodeSize;
+      var endCode = (1 << lzwMinCodeSize) + 1;
+      var bitLength = lzwMinCodeSize + 1;
+
+      // Setup LZWTable
+      var table = lzwTable();
+
+      for (var i = 0; i < clearCode; i += 1) {
+        table.add(String.fromCharCode(i) );
+      }
+      table.add(String.fromCharCode(clearCode) );
+      table.add(String.fromCharCode(endCode) );
+
+      var byteOut = byteArrayOutputStream();
+      var bitOut = bitOutputStream(byteOut);
+
+      // clear code
+      bitOut.write(clearCode, bitLength);
+
+      var dataIndex = 0;
+
+      var s = String.fromCharCode(_data[dataIndex]);
+      dataIndex += 1;
+
+      while (dataIndex < _data.length) {
+
+        var c = String.fromCharCode(_data[dataIndex]);
+        dataIndex += 1;
+
+        if (table.contains(s + c) ) {
+
+          s = s + c;
+
+        } else {
+
+          bitOut.write(table.indexOf(s), bitLength);
+
+          if (table.size() < 0xfff) {
+
+            if (table.size() == (1 << bitLength) ) {
+              bitLength += 1;
+            }
+
+            table.add(s + c);
+          }
+
+          s = c;
+        }
+      }
+
+      bitOut.write(table.indexOf(s), bitLength);
+
+      // end code
+      bitOut.write(endCode, bitLength);
+
+      bitOut.flush();
+
+      return byteOut.toByteArray();
+    };
+
+    var lzwTable = function() {
+
+      var _map = {};
+      var _size = 0;
+
+      var _this = {};
+
+      _this.add = function(key) {
+        if (_this.contains(key) ) {
+          throw 'dup key:' + key;
+        }
+        _map[key] = _size;
+        _size += 1;
+      };
+
+      _this.size = function() {
+        return _size;
+      };
+
+      _this.indexOf = function(key) {
+        return _map[key];
+      };
+
+      _this.contains = function(key) {
+        return typeof _map[key] != 'undefined';
+      };
+
+      return _this;
+    };
+
+    return _this;
+  };
+
+  var createDataURL = function(width, height, getPixel) {
+    var gif = gifImage(width, height);
+    for (var y = 0; y < height; y += 1) {
+      for (var x = 0; x < width; x += 1) {
+        gif.setPixel(x, y, getPixel(x, y) );
+      }
+    }
+
+    var b = byteArrayOutputStream();
+    gif.write(b);
+
+    var base64 = base64EncodeOutputStream();
+    var bytes = b.toByteArray();
+    for (var i = 0; i < bytes.length; i += 1) {
+      base64.writeByte(bytes[i]);
+    }
+    base64.flush();
+
+    return 'data:image/gif;base64,' + base64;
+  };
+
+  //---------------------------------------------------------------------
+  // returns qrcode function.
+
+  return qrcode;
+}();
+
+// multibyte support
+!function() {
+
+  qrcode.stringToBytesFuncs['UTF-8'] = function(s) {
+    // http://stackoverflow.com/questions/18729405/how-to-convert-utf8-string-to-byte-array
+    function toUTF8Array(str) {
+      var utf8 = [];
+      for (var i=0; i < str.length; i++) {
+        var charcode = str.charCodeAt(i);
+        if (charcode < 0x80) utf8.push(charcode);
+        else if (charcode < 0x800) {
+          utf8.push(0xc0 | (charcode >> 6),
+              0x80 | (charcode & 0x3f));
+        }
+        else if (charcode < 0xd800 || charcode >= 0xe000) {
+          utf8.push(0xe0 | (charcode >> 12),
+              0x80 | ((charcode>>6) & 0x3f),
+              0x80 | (charcode & 0x3f));
+        }
+        // surrogate pair
+        else {
+          i++;
+          // UTF-16 encodes 0x10000-0x10FFFF by
+          // subtracting 0x10000 and splitting the
+          // 20 bits of 0x0-0xFFFFF into two halves
+          charcode = 0x10000 + (((charcode & 0x3ff)<<10)
+            | (str.charCodeAt(i) & 0x3ff));
+          utf8.push(0xf0 | (charcode >>18),
+              0x80 | ((charcode>>12) & 0x3f),
+              0x80 | ((charcode>>6) & 0x3f),
+              0x80 | (charcode & 0x3f));
+        }
+      }
+      return utf8;
+    }
+    return toUTF8Array(s);
+  };
+
+}();
+
+(function (factory) {
+  if (typeof define === 'function' && define.amd) {
+      define([], factory);
+  } else if (typeof exports === 'object') {
+      module.exports = factory();
+  }
+}(function () {
+    return qrcode;
+}));
+
+</script>
+<script>
+(function(){
+  const HR_PASSCODE = "ETK9A03"; // TODO: HR ควรเปลี่ยนรหัสนี้ก่อนใช้งานจริง
+
+  // ---------- Storage layer ----------
+  // window.storage มีให้เฉพาะตอนเปิดไฟล์นี้เป็น Artifact ในแชท Claude.ai
+  // ถ้าเปิดไฟล์ .html นี้ตรง ๆ ในเบราว์เซอร์ (เช่น ดับเบิลคลิกเปิดจากเครื่อง หรือฝากไว้บนเว็บโฮสติ้งอื่น)
+  // จะไม่มี window.storage ให้ใช้ จึงสลับไปใช้ localStorage ของเบราว์เซอร์แทนโดยอัตโนมัติ
+  // ข้อควรรู้: โหมด localStorage นี้เก็บข้อมูลไว้แค่ในเบราว์เซอร์/เครื่องที่กรอกฟอร์มเท่านั้น
+  // ไม่ได้แชร์ไปให้ผู้ใช้/อุปกรณ์อื่นเห็น (ต่างจาก shared storage ของ Claude artifact)
+  const usingNativeStorage = !!window.storage;
+  const LS_PREFIX = 'jobform_storage:';
+  const storage = usingNativeStorage ? window.storage : {
+    async get(key, shared){
+      const raw = localStorage.getItem(LS_PREFIX + key);
+      if(raw === null) throw new Error('key not found: ' + key);
+      return {key, value: raw, shared: !!shared};
+    },
+    async set(key, value, shared){
+      localStorage.setItem(LS_PREFIX + key, value);
+      return {key, value, shared: !!shared};
+    },
+    async delete(key, shared){
+      localStorage.removeItem(LS_PREFIX + key);
+      return {key, deleted:true, shared: !!shared};
+    },
+    async list(prefix, shared){
+      const keys = [];
+      for(let i=0;i<localStorage.length;i++){
+        const k = localStorage.key(i);
+        if(k && k.indexOf(LS_PREFIX) === 0){
+          const actual = k.slice(LS_PREFIX.length);
+          if(!prefix || actual.indexOf(prefix) === 0) keys.push(actual);
+        }
+      }
+      return {keys, prefix, shared: !!shared};
+    }
+  };
+  if(!usingNativeStorage){
+    console.warn('window.storage ไม่พร้อมใช้งาน (ไฟล์นี้ไม่ได้เปิดเป็น Claude artifact) — ใช้ localStorage ของเบราว์เซอร์แทน ข้อมูลจะไม่ถูกแชร์ข้ามเครื่อง/ผู้ใช้');
+  }
+
+  // ---------- Tabs ----------
+  const tabApply = document.getElementById('tabApply');
+  const tabHR = document.getElementById('tabHR');
+  const applyView = document.getElementById('applyView');
+  const hrView = document.getElementById('hrView');
+  tabApply.onclick = () => { tabApply.classList.add('active'); tabHR.classList.remove('active'); applyView.style.display='block'; hrView.style.display='none'; };
+  tabHR.onclick = () => { tabHR.classList.add('active'); tabApply.classList.remove('active'); applyView.style.display='none'; hrView.style.display='block'; };
+
+  // ---------- Education table ----------
+  const eduLevels = [
+    ["primary","ประถมศึกษา (Primary)"],
+    ["secondary","มัธยมศึกษา (Secondary)"],
+    ["voc_cert","ปวช. (Vocational Certificate)"],
+    ["voc_diploma","ปวส. (High Vocational Diploma)"],
+    ["bachelor","ปริญญาตรี (Bachelor)"],
+    ["master","ปริญญาโท (Master)"],
+    ["doctoral","ปริญญาเอก (Doctoral)"]
+  ];
+  const eduBody = document.querySelector('#eduTable tbody');
+  eduLevels.forEach(([key,label])=>{
+    const tr = document.createElement('tr');
+    tr.innerHTML = `<td style="font-weight:600;">${label}</td>
+      <td><input type="text" data-edu="${key}_inst"></td>
+      <td><input type="text" data-edu="${key}_major"></td>
+      <td><input type="text" data-edu="${key}_gpa"></td>
+      <td><input type="month" data-edu="${key}_grad"></td>`;
+    eduBody.appendChild(tr);
+  });
+
+  // ---------- Skills table ----------
+  const langs = [["english","ภาษาอังกฤษ (English)"],["chinese","ภาษาจีน (Chinese)"],["other","อื่นๆ (Other, specify)"]];
+  const skillLevels = ['','ดีมาก (Excellent)','ดี (Good)','พอใช้ (Fair)','เบื้องต้น (Basic)'];
+  const skillBody = document.querySelector('#skillTable tbody');
+  langs.forEach(([key,label])=>{
+    const tr = document.createElement('tr');
+    const nameCell = key==='other'
+      ? `<input type="text" placeholder="ระบุภาษา" data-skill="${key}_name" style="margin-bottom:4px;"><span style="font-size:11px;color:var(--muted);">${label}</span>`
+      : `<span style="font-weight:600;">${label}</span>`;
+    let selects = '';
+    ['listen','speak','read','write'].forEach(dim=>{
+      selects += `<td><select data-skill="${key}_${dim}">${skillLevels.map(l=>`<option value="${l}">${l||'—'}</option>`).join('')}</select></td>`;
+    });
+    tr.innerHTML = `<td>${nameCell}</td>${selects}`;
+    skillBody.appendChild(tr);
+  });
+
+  // ---------- Employment history rows ----------
+  const empRowsEl = document.getElementById('empRows');
+  function addEmpRow(){
+    const div = document.createElement('div');
+    div.className = 'emp-row';
+    div.innerHTML = `
+      <button type="button" class="rm">ลบ ✕</button>
+      <div class="grid g3">
+        <div class="field"><label>ชื่อบริษัท (Company)</label><input type="text" data-emp="company"></div>
+        <div class="field"><label>ตำแหน่งงาน (Position)</label><input type="text" data-emp="position"></div>
+        <div class="field"><label>เงินเดือน (Salary)</label><input type="text" data-emp="salary"></div>
+        <div class="field"><label>จาก (From)</label><input type="month" data-emp="from"></div>
+        <div class="field"><label>ถึง (To)</label><input type="month" data-emp="to"></div>
+        <div class="field"><label>สาเหตุที่ออกจากงาน (Reason for leaving)</label><input type="text" data-emp="reason"></div>
+      </div>`;
+    div.querySelector('.rm').onclick = ()=> div.remove();
+    empRowsEl.appendChild(div);
+  }
+  addEmpRow();
+  document.getElementById('addEmpRow').onclick = addEmpRow;
+
+  // ---------- Male-only section toggle ----------
+  const titleSel = document.getElementById('title');
+  const s3 = document.getElementById('s3');
+  const navMale = document.getElementById('navMale');
+  function toggleMale(){
+    const show = titleSel.value === 'นาย';
+    s3.style.display = show ? 'block' : 'none';
+    navMale.style.display = show ? 'block' : 'none';
+  }
+  titleSel.addEventListener('change', toggleMale);
+  toggleMale();
+
+  // ---------- Age auto-calc ----------
+  const dobEl = document.getElementById('dob');
+  const ageEl = document.getElementById('age');
+  dobEl.addEventListener('change', ()=>{
+    if(!dobEl.value) return;
+    const d = new Date(dobEl.value);
+    const diff = new Date(Date.now() - d.getTime());
+    ageEl.value = Math.abs(diff.getUTCFullYear() - 1970);
+  });
+
+  // ---------- Badge preview + sidebar scroll spy ----------
+  const bpName = document.getElementById('bpName');
+  const bpPos = document.getElementById('bpPos');
+  document.getElementById('fullname').addEventListener('input', e=>{
+    bpName.textContent = e.target.value || '— ยังไม่ระบุชื่อ —';
+  });
+  document.getElementById('position').addEventListener('input', e=>{
+    bpPos.textContent = 'ตำแหน่งที่สมัคร: ' + (e.target.value || '—');
+  });
+
+  const sections = [...document.querySelectorAll('.station-section')];
+  const navItems = [...document.querySelectorAll('#stationNav li')];
+  const mobStep = document.getElementById('mobStep');
+  const mobLabel = document.getElementById('mobLabel');
+  const labels = {1:'ตำแหน่งที่สมัคร',2:'ข้อมูลส่วนตัว',3:'สำหรับเพศชาย',4:'ข้อมูลครอบครัว',5:'ประวัติการศึกษา',6:'ประวัติการทำงาน',7:'ความสามารถพิเศษ',8:'สุขภาพทั่วไป',9:'วันที่พร้อมเริ่มงาน',10:'รับรองข้อมูล & ลงชื่อ'};
+  const io = new IntersectionObserver((entries)=>{
+    entries.forEach(entry=>{
+      if(entry.isIntersecting){
+        const idx = sections.indexOf(entry.target) + 1;
+        navItems.forEach(li=>li.classList.remove('active'));
+        const active = navItems.find(li=>+li.dataset.i === idx);
+        if(active) active.classList.add('active');
+        mobStep.textContent = idx;
+        mobLabel.textContent = labels[idx] || '';
+      }
+    });
+  }, {rootMargin:'-40% 0px -50% 0px'});
+  sections.forEach(s=>io.observe(s));
+
+  // ---------- Photo upload ----------
+  let currentPhotoData = '';
+  const photoInput = document.getElementById('photoInput');
+  const photoPreview = document.getElementById('photoPreview');
+  const photoPlaceholder = document.getElementById('photoPlaceholder');
+  const photoRemoveBtn = document.getElementById('photoRemoveBtn');
+
+  function setPhoto(dataUrl){
+    currentPhotoData = dataUrl;
+    if(dataUrl){
+      photoPreview.src = dataUrl;
+      photoPreview.style.display = 'block';
+      photoPlaceholder.style.display = 'none';
+      photoRemoveBtn.style.display = 'inline-block';
+    } else {
+      photoPreview.src = '';
+      photoPreview.style.display = 'none';
+      photoPlaceholder.style.display = 'block';
+      photoRemoveBtn.style.display = 'none';
+    }
+  }
+
+  photoInput.addEventListener('change', (e)=>{
+    const file = e.target.files && e.target.files[0];
+    if(!file) return;
+    if(!file.type.startsWith('image/')){
+      alert('กรุณาเลือกไฟล์รูปภาพเท่านั้น');
+      photoInput.value = '';
+      return;
+    }
+    if(file.size > 3 * 1024 * 1024){
+      alert('ไฟล์รูปภาพใหญ่เกินไป กรุณาเลือกไฟล์ไม่เกิน 3MB');
+      photoInput.value = '';
+      return;
+    }
+    const reader = new FileReader();
+    reader.onload = (ev)=>{
+      // ย่อขนาดรูปด้วย canvas ก่อนเก็บ เพื่อลดขนาดข้อมูลที่บันทึก
+      const img = new Image();
+      img.onload = ()=>{
+        const maxDim = 500;
+        let w = img.width, h = img.height;
+        if(w > h && w > maxDim){ h = Math.round(h * maxDim / w); w = maxDim; }
+        else if(h > maxDim){ w = Math.round(w * maxDim / h); h = maxDim; }
+        const canvas = document.createElement('canvas');
+        canvas.width = w; canvas.height = h;
+        canvas.getContext('2d').drawImage(img, 0, 0, w, h);
+        setPhoto(canvas.toDataURL('image/jpeg', 0.85));
+      };
+      img.src = ev.target.result;
+    };
+    reader.readAsDataURL(file);
+  });
+
+  photoRemoveBtn.addEventListener('click', ()=>{
+    photoInput.value = '';
+    setPhoto('');
+  });
+
+  // ---------- Validation & Submit ----------
+  const form = document.getElementById('appForm');
+  function setInvalid(field, invalid){
+    const wrap = field.closest('.field');
+    if(wrap) wrap.classList.toggle('invalid', invalid);
+  }
+  function validate(){
+    let ok = true;
+    ['position','title','fullname','dob','idcard','mobile','email','signature'].forEach(id=>{
+      const el = document.getElementById(id);
+      const valid = el.value.trim() !== '' && (id!=='idcard' || el.value.trim().length===13) && (id!=='email' || /^\S+@\S+\.\S+$/.test(el.value));
+      setInvalid(el, !valid);
+      if(!valid) ok = false;
+    });
+    const agree = document.getElementById('agree');
+    const agreeErr = document.getElementById('agreeError');
+    if(!agree.checked){ agreeErr.style.display='block'; ok=false; } else { agreeErr.style.display='none'; }
+    return ok;
+  }
+
+  function collectData(){
+    const val = id => document.getElementById(id).value;
+    const radio = name => { const r = document.querySelector(`input[name="${name}"]:checked`); return r ? r.value : ''; };
+    const edu = {};
+    document.querySelectorAll('[data-edu]').forEach(el=> edu[el.dataset.edu] = el.value);
+    const skill = {};
+    document.querySelectorAll('[data-skill]').forEach(el=> skill[el.dataset.skill] = el.value);
+    const employment = [...document.querySelectorAll('.emp-row')].map(row=>{
+      const o = {};
+      row.querySelectorAll('[data-emp]').forEach(el=> o[el.dataset.emp] = el.value);
+      return o;
+    }).filter(o=> Object.values(o).some(v=>v));
+
+    return {
+      submittedAt: new Date().toISOString(),
+      position: val('position'), salaryExpect: val('salaryExpect'),
+      title: val('title'), fullname: val('fullname'), nickname: val('nickname'),
+      dob: val('dob'), age: val('age'), homeAddr: val('homeAddr'), currAddr: val('currAddr'),
+      idcard: val('idcard'), issuedBy: val('issuedBy'), mobile: val('mobile'), email: val('email'),
+      nationality: val('nationality'), religion: val('religion'),
+      emergencyPhone: val('emergencyPhone'), emergencyRelation: val('emergencyRelation'),
+      military: radio('military'), civilDefense: radio('civilDefense'),
+      marital: radio('marital'), spouseWork: radio('spouseWork'), children: val('children'),
+      education: edu, employment: employment, skills: skill,
+      toeicScore: val('toeicScore'), toeicDate: val('toeicDate'),
+      otherTest: val('otherTest'), otherTestDate: val('otherTestDate'),
+      software: val('software'), otherSkills: val('otherSkills'),
+      weight: val('weight'), height: val('height'), chronic: radio('chronic'), chronicDetail: val('chronicDetail'),
+      startDate: val('startDate'),
+      signature: val('signature'), signDate: val('signDate'),
+      photoData: currentPhotoData || ''
+    };
+  }
+
+  form.addEventListener('submit', async (e)=>{
+    e.preventDefault();
+    if(!validate()){
+      const firstInvalid = document.querySelector('.field.invalid, #agreeError[style*="block"]');
+      if(firstInvalid) firstInvalid.scrollIntoView({behavior:'smooth', block:'center'});
+      return;
+    }
+    const data = collectData();
+    const today = new Date();
+    const appId = 'APP-' + today.toISOString().slice(0,10).replace(/-/g,'') + '-' + Math.random().toString(36).slice(2,6).toUpperCase();
+    const submitBtn = form.querySelector('button[type="submit"]');
+    submitBtn.disabled = true; submitBtn.textContent = 'กำลังบันทึก...';
+    try{
+      const res = await storage.set('applications:' + appId, JSON.stringify({appId, ...data}), true);
+      if(!res) throw new Error('storage failed');
+      document.getElementById('confirmId').textContent = appId;
+      document.getElementById('formArea').style.display = 'none';
+      document.getElementById('confirmArea').style.display = 'block';
+      window.scrollTo({top:0, behavior:'smooth'});
+    }catch(err){
+      alert('เกิดข้อผิดพลาดในการบันทึกใบสมัคร กรุณาลองใหม่อีกครั้ง');
+      console.error(err);
+    }finally{
+      submitBtn.disabled = false; submitBtn.textContent = 'ส่งใบสมัคร / Submit Application';
+    }
+  });
+
+  document.getElementById('resetBtn').onclick = ()=>{
+    if(confirm('ล้างข้อมูลที่กรอกทั้งหมด?')){ form.reset(); setPhoto(''); }
+  };
+  document.getElementById('newAppBtn').onclick = ()=>{
+    form.reset();
+    setPhoto('');
+    document.getElementById('confirmArea').style.display='none';
+    document.getElementById('formArea').style.display='block';
+    document.querySelectorAll('.field.invalid').forEach(f=>f.classList.remove('invalid'));
+    window.scrollTo({top:0});
+  };
+
+  // ---------- HR view ----------
+  const hrGateArea = document.getElementById('hrGateArea');
+  const hrDashArea = document.getElementById('hrDashArea');
+  document.getElementById('hrEnter').onclick = ()=>{
+    const pass = document.getElementById('hrPass').value;
+    if(pass === HR_PASSCODE){
+      hrGateArea.style.display='none';
+      hrDashArea.style.display='block';
+      loadApplications();
+    }else{
+      document.getElementById('hrGateError').style.display='block';
+    }
+  };
+
+  // ---------- QR code generator ----------
+  document.getElementById('qrGenerateBtn').addEventListener('click', ()=>{
+    const urlInput = document.getElementById('qrUrlInput');
+    const url = urlInput.value.trim();
+    if(!url){ alert('กรุณาใส่ลิงก์ของฟอร์มก่อนสร้าง QR Code'); return; }
+    try{
+      const qr = qrcode(0, 'M');
+      qr.addData(url);
+      qr.make();
+      const cellSize = 6, margin = 4;
+      const out = document.getElementById('qrOutput');
+      out.innerHTML = qr.createImgTag(cellSize, margin);
+      const img = out.querySelector('img');
+      img.style.display = 'block';
+      img.style.margin = '0 auto';
+      document.getElementById('qrUrlDisplay').textContent = url;
+      const dlBtn = document.getElementById('qrDownloadBtn');
+      dlBtn.href = img.src;
+      dlBtn.style.display = 'inline-block';
+      document.getElementById('qrResultBox').style.display = 'block';
+    }catch(err){
+      console.error(err);
+      alert('สร้าง QR Code ไม่สำเร็จ กรุณาตรวจสอบลิงก์อีกครั้ง');
+    }
+  });
+
+  let allApps = [];
+  async function loadApplications(){
+    const list = document.getElementById('hrList');
+    list.innerHTML = '<div class="empty-state">กำลังโหลดข้อมูล...</div>';
+    try{
+      const res = await storage.list('applications:', true);
+      const keys = (res && res.keys) ? res.keys : [];
+      if(keys.length === 0){
+        list.innerHTML = '<div class="empty-state">ยังไม่มีใบสมัครเข้ามา</div>';
+        allApps = [];
+        return;
+      }
+      const results = await Promise.all(keys.map(async k=>{
+        try{ const r = await storage.get(k, true); return r ? JSON.parse(r.value) : null; }
+        catch(e){ return null; }
+      }));
+      allApps = results.filter(Boolean).sort((a,b)=> new Date(b.submittedAt) - new Date(a.submittedAt));
+      renderApps(allApps);
+    }catch(err){
+      list.innerHTML = '<div class="empty-state">โหลดข้อมูลไม่สำเร็จ กรุณาลองใหม่</div>';
+      console.error(err);
+    }
+  }
+
+  function renderApps(apps){
+    const list = document.getElementById('hrList');
+    if(apps.length === 0){ list.innerHTML = '<div class="empty-state">ไม่พบใบสมัครที่ตรงกับการค้นหา</div>'; return; }
+    list.innerHTML = '';
+    apps.forEach(a=>{
+      const card = document.createElement('div');
+      card.className = 'app-card';
+      const dt = a.submittedAt ? new Date(a.submittedAt).toLocaleString('th-TH') : '';
+      const photoHtml = a.photoData
+        ? `<img src="${a.photoData}" alt="รูปถ่ายผู้สมัคร" style="width:44px;height:52px;object-fit:cover;border-radius:6px;border:1px solid var(--line);flex-shrink:0;">`
+        : `<div style="width:44px;height:52px;border-radius:6px;border:1px dashed var(--line);background:var(--paper);flex-shrink:0;"></div>`;
+      card.innerHTML = `
+        <div class="top" style="display:flex;align-items:center;gap:10px;">
+          ${photoHtml}
+          <div style="flex:1;min-width:0;">
+            <div class="nm">${a.title||''} ${a.fullname||'(ไม่ระบุชื่อ)'}</div>
+            <div class="pos">${a.position||''}</div>
+          </div>
+        </div>
+        <div class="meta">${a.appId} · ${dt} · ${a.mobile||''} · ${a.email||''}</div>
+        <div class="detail-body">
+          <div class="detail-grid">
+            <div><b>ชื่อเล่น</b>${a.nickname||'-'}</div>
+            <div><b>อายุ</b>${a.age||'-'}</div>
+            <div><b>เลขบัตรประชาชน</b>${a.idcard||'-'}</div>
+            <div><b>เงินเดือนที่ต้องการ</b>${a.salaryExpect||'-'}</div>
+            <div><b>ที่อยู่ปัจจุบัน</b>${a.currAddr||'-'}</div>
+            <div><b>สถานภาพ</b>${a.marital||'-'}</div>
+            <div><b>วันที่พร้อมเริ่มงาน</b>${a.startDate||'-'}</div>
+            <div><b>จำนวนงานที่เคยทำ</b>${(a.employment||[]).length}</div>
+          </div>
+        </div>`;
+      card.onclick = ()=> card.querySelector('.detail-body').classList.toggle('open');
+      list.appendChild(card);
+    });
+  }
+
+  document.getElementById('hrSearch').addEventListener('input', e=>{
+    const q = e.target.value.trim().toLowerCase();
+    if(!q) return renderApps(allApps);
+    renderApps(allApps.filter(a =>
+      (a.fullname||'').toLowerCase().includes(q) ||
+      (a.position||'').toLowerCase().includes(q) ||
+      (a.appId||'').toLowerCase().includes(q)
+    ));
+  });
+  document.getElementById('hrRefresh').onclick = loadApplications;
+
+  document.getElementById('hrExport').onclick = ()=>{
+    if(allApps.length === 0){ alert('ไม่มีข้อมูลให้ส่งออก'); return; }
+    const cols = ['appId','submittedAt','title','fullname','nickname','position','salaryExpect','dob','age','mobile','email','idcard','currAddr','marital','children','startDate'];
+    const rows = [cols.join(',')].concat(allApps.map(a=> cols.map(c=> `"${(a[c]||'').toString().replace(/"/g,'""')}"`).join(',')));
+    const blob = new Blob(['\uFEFF'+rows.join('\n')], {type:'text/csv;charset=utf-8;'});
+    const link = document.createElement('a');
+    link.href = URL.createObjectURL(blob);
+    link.download = 'applications_export.csv';
+    link.click();
+  };
+})();
+</script>
+</body>
+</html>
